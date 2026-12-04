@@ -4,6 +4,7 @@ description: Stop hook that blocks Claude from finishing until quality checks pa
 metadata:
   version: 1.1.1
   origin: ECC
+disable-model-invocation: true
 ---
 
 # Delivery Gate — Mechanical Quality Gate for Claude Code

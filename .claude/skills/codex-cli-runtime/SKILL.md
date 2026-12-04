@@ -2,6 +2,7 @@
 name: codex-cli-runtime
 description: Internal helper contract for calling the codex-companion runtime from Claude Code
 user-invocable: false
+disable-model-invocation: true
 ---
 
 # Codex Runtime

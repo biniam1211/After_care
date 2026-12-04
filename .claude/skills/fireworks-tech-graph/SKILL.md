@@ -4,6 +4,7 @@ description: >-
   Create precise SVG technical diagrams, export PNG or offline HTML, and animate
   supported semantic SVGs to GIF. Use for architecture, UML, agent, cloud or
   workflow diagrams; not photos, raster art or statistical charts.
+disable-model-invocation: true
 ---
 
 # Fireworks Tech Graph

@@ -1,6 +1,7 @@
 ---
 name: api-design-patterns
 description: REST API design with resource naming, pagination, versioning, and OpenAPI spec generation
+disable-model-invocation: true
 ---
 
 # API Design Patterns

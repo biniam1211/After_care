@@ -1,6 +1,7 @@
 ---
 name: claude-obsidian-defuddle
 description: Plan and, with explicit network consent, use an optional external Defuddle cleaner to extract article-like HTTPS pages as Markdown. Use for defuddle, clean this URL, strip page clutter, readable Markdown from a web page, or preparing a web source for later wiki ingestion.
+disable-model-invocation: true
 ---
 
 # Defuddle

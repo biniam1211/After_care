@@ -1,6 +1,7 @@
 ---
 name: authentication-patterns
 description: Authentication and authorization patterns including OAuth2, JWT, RBAC, session management, and PKCE flows
+disable-model-invocation: true
 ---
 
 # Authentication Patterns

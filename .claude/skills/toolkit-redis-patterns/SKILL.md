@@ -1,6 +1,7 @@
 ---
 name: toolkit-redis-patterns
 description: Redis patterns including caching strategies, pub/sub, streams for event processing, Lua scripts, and data structures
+disable-model-invocation: true
 ---
 
 # Redis Patterns

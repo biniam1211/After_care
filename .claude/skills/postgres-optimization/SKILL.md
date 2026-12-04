@@ -1,6 +1,7 @@
 ---
 name: postgres-optimization
 description: PostgreSQL optimization including indexes, query plans, partitioning, JSONB operations, and connection pooling
+disable-model-invocation: true
 ---
 
 # PostgreSQL Optimization

@@ -4,6 +4,7 @@ description: Visualize whether skills, rules, and agent definitions are actually
 metadata:
   origin: ECC
 tools: Read, Bash
+disable-model-invocation: true
 ---
 
 # skill-comply: Automated Compliance Measurement

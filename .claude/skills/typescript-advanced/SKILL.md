@@ -1,6 +1,7 @@
 ---
 name: typescript-advanced
 description: Advanced TypeScript patterns including generics, conditional types, mapped types, template literals, and type guards
+disable-model-invocation: true
 ---
 
 # TypeScript Advanced

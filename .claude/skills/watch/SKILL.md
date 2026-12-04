@@ -1,6 +1,6 @@
 ---
 name: watch
-description: Watch a video (URL or local path). Downloads with yt-dlp, extracts auto-scaled frames with ffmpeg, pulls the transcript from captions (or local WhisperX / cloud Whisper fallback), and hands the result to the agent so it can answer questions about what's in the video. With a Gemini API key, Google's agentic video model watches the full video instead.
+description: "Watch and understand a video from a URL or file: downloads it, pulls frames and a transcript so Claude can summarize, analyze, or answer questions about the video."
 license: MIT
 allowed-tools: Bash, Read, AskUserQuestion
 metadata:

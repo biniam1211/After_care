@@ -4,6 +4,7 @@ description: Run a six-phase verification of a Claude Code session's work — bu
 license: MIT
 metadata:
   origin: ECC
+disable-model-invocation: true
 ---
 
 # Verification Loop Skill

@@ -1,6 +1,7 @@
 ---
 name: database-optimization
 description: Query optimization, indexing strategies, and database performance tuning for PostgreSQL and MySQL
+disable-model-invocation: true
 ---
 
 # Database Optimization

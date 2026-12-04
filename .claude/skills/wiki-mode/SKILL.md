@@ -1,6 +1,7 @@
 ---
 name: wiki-mode
 description: "Read or configure the vault filing methodology and suggest destinations for planned knowledge creation under Generic, LYT, PARA, or Zettelkasten. Use for wiki mode, methodology mode, what is my vault mode, set vault mode, switch to PARA, use LYT, Zettelkasten setup, change mode, configure mode, or methodology routing. This skill does not save content or migrate notes."
+disable-model-invocation: true
 ---
 
 # Route by vault methodology

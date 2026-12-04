@@ -1,6 +1,7 @@
 ---
 name: autoresearch
 description: "Run a bounded, source-grounded research loop, draft a cited dossier, and optionally propose a separately reviewed canonical vault merge. Use when the user wants autonomous or deep research that may access the public web. Triggers: /autoresearch, autoresearch, research this topic, deep dive into, investigate, find everything about, research and file, go research, build a wiki on."
+disable-model-invocation: true
 ---
 
 # Bounded autoresearch

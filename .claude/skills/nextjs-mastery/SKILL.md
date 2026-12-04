@@ -1,6 +1,7 @@
 ---
 name: nextjs-mastery
 description: Next.js 14+ App Router patterns including RSC, ISR, middleware, parallel routes, and data fetching
+disable-model-invocation: true
 ---
 
 # Next.js Mastery

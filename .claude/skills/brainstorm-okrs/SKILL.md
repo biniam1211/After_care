@@ -1,6 +1,7 @@
 ---
 name: brainstorm-okrs
 description: "Brainstorm team-level OKRs aligned with company objectives — qualitative objectives with measurable key results. Use when setting quarterly OKRs, aligning team goals with company strategy, drafting objectives, or learning how to write effective OKRs."
+disable-model-invocation: true
 ---
 
 # Brainstorm Team OKRs

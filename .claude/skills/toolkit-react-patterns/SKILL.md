@@ -1,6 +1,7 @@
 ---
 name: toolkit-react-patterns
 description: React 19 patterns including Server Components, Actions, Suspense, hooks, and component composition
+disable-model-invocation: true
 ---
 
 # React Patterns

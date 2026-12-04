@@ -4,6 +4,7 @@ description: Write growth log entries that extract reusable patterns from comple
 metadata:
   version: 1.1.0
   origin: ECC
+disable-model-invocation: true
 ---
 
 # Growth Log Skill

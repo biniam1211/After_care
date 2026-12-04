@@ -4,6 +4,7 @@ description: "Test-driven development workflow: write a failing test first, watc
 argument-hint: <path/to/*.plan.md>
 metadata:
   origin: ECC
+disable-model-invocation: true
 ---
 
 # Test-Driven Development Workflow

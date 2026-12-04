@@ -1,6 +1,7 @@
 ---
 name: rust-systems
 description: Rust systems programming patterns including ownership, traits, async runtime, error handling, and unsafe guidelines
+disable-model-invocation: true
 ---
 
 # Rust Systems

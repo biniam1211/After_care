@@ -1,6 +1,7 @@
 ---
 name: verify-and-stop
 description: Prove existing work meets acceptance conditions without expanding scope. Use for validation-only tasks, completion checks, focused gate runs, and last-mile proof.
+disable-model-invocation: true
 ---
 
 # Verify and stop

@@ -14,6 +14,7 @@ allowed-tools:
   - Grep
   - Task
   - AskUserQuestion
+disable-model-invocation: true
 ---
 
 # /quickstart

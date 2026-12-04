@@ -25,6 +25,7 @@ allowed-tools:
   - Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/patch_artifacts.py" *)
   - Bash(sleep *)
   - Bash(GIT_TERMINAL_PROMPT=0 git *)
+disable-model-invocation: true
 ---
 
 # Claude Security

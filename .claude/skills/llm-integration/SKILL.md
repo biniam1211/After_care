@@ -1,6 +1,7 @@
 ---
 name: llm-integration
 description: LLM integration patterns including API usage, streaming, function calling, RAG pipelines, and cost optimization
+disable-model-invocation: true
 ---
 
 # LLM Integration

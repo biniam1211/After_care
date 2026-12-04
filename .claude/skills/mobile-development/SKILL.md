@@ -1,6 +1,7 @@
 ---
 name: mobile-development
 description: Mobile development patterns for React Native and Flutter including navigation, state management, and responsive design
+disable-model-invocation: true
 ---
 
 # Mobile Development

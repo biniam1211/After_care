@@ -3,6 +3,7 @@ name: terminal-ops
 description: Evidence-first repo execution workflow for ECC. Use when the user wants a command run, a repo checked, a CI failure debugged, or a narrow fix pushed with exact proof of what was executed and verified.
 metadata:
   origin: ECC
+disable-model-invocation: true
 ---
 
 # Terminal Ops

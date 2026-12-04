@@ -1,6 +1,7 @@
 ---
 name: prompt-engineering
 description: Prompt engineering patterns including structured prompts, chain-of-thought, few-shot learning, and system prompt design
+disable-model-invocation: true
 ---
 
 # Prompt Engineering

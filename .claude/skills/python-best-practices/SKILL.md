@@ -1,6 +1,7 @@
 ---
 name: python-best-practices
 description: Pythonic code with modern type hints, dataclasses, async patterns, packaging, and testing
+disable-model-invocation: true
 ---
 
 # Python Best Practices

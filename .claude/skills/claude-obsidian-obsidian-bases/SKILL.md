@@ -1,6 +1,7 @@
 ---
 name: claude-obsidian-obsidian-bases
 description: Explain, draft, and validate Obsidian Bases .base files with filters, formulas, properties, summaries, and table, card, or list views. Use for Obsidian Bases, database-like vault views, dynamic tables, reading lists, task trackers, filters, formulas, summaries, and .base file edits.
+disable-model-invocation: true
 ---
 
 # Obsidian Bases

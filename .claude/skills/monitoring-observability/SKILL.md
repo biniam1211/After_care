@@ -1,6 +1,7 @@
 ---
 name: monitoring-observability
 description: Monitoring and observability with OpenTelemetry, Prometheus, Grafana dashboards, and structured logging
+disable-model-invocation: true
 ---
 
 # Monitoring & Observability

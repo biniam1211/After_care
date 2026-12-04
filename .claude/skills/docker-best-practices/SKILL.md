@@ -1,6 +1,7 @@
 ---
 name: docker-best-practices
 description: Docker best practices including multi-stage builds, compose patterns, image optimization, and security
+disable-model-invocation: true
 ---
 
 # Docker Best Practices

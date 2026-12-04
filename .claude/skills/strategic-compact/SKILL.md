@@ -3,6 +3,7 @@ name: strategic-compact
 description: Suggests manual context compaction at logical intervals to preserve context through task phases rather than arbitrary auto-compaction. Use when a session is approaching a context limit and a task phase is a natural place to compact.
 metadata:
   origin: ECC
+disable-model-invocation: true
 ---
 
 # Strategic Compact Skill

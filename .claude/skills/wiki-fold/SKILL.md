@@ -1,6 +1,7 @@
 ---
 name: wiki-fold
 description: "Create a bounded, extractive, structurally idempotent rollup of recent Obsidian wiki log entries, with dry-run preview by default and one optional transaction apply. Use for manual log compression without modifying child pages. Triggers: fold the log, run a fold, run wiki-fold, log rollup, roll up log entries, commit the fold."
+disable-model-invocation: true
 ---
 
 # Extractive log fold

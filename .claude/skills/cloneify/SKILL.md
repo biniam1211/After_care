@@ -11,6 +11,7 @@ description: >-
   a repeatable research→plan→build pipeline for replicating software. Trigger it
   even when the user just describes wanting to recreate an app's functionality
   without saying the word "clone". Invoke via /cloneify.
+disable-model-invocation: true
 ---
 
 # cloneify

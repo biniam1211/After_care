@@ -13,6 +13,7 @@ description: >-
   (use dom-clone).
 argument-hint: "<url> | <locked surface: selector + rect + driver + output-dir>"
 user-invocable: false
+disable-model-invocation: true
 ---
 
 # Shader Extract

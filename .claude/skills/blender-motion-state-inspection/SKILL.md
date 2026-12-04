@@ -4,6 +4,7 @@ description: Use this skill when inspecting Blender characters, rigs, poses, ani
 metadata:
   origin: ECC
 tools: Read, Write, Edit, Bash, Grep, Glob
+disable-model-invocation: true
 ---
 
 # Blender Motion State Inspection

@@ -1,6 +1,7 @@
 ---
 name: styleseed
 description: Design judgment engine with 69 visual rules (color discipline, spatial rhythm, typography) so UI output looks designed rather than generated. Use when building or reviewing UI.
+disable-model-invocation: true
 ---
 
 # StyleSeed — Design Judgment Engine

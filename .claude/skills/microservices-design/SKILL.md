@@ -1,6 +1,7 @@
 ---
 name: microservices-design
 description: Microservices design patterns including service mesh, event-driven architecture, saga pattern, and API gateway
+disable-model-invocation: true
 ---
 
 # Microservices Design

@@ -1,6 +1,7 @@
 ---
 name: websocket-realtime
 description: Real-time communication patterns with WebSocket, Socket.io, Server-Sent Events, and scaling strategies
+disable-model-invocation: true
 ---
 
 # WebSocket & Real-Time

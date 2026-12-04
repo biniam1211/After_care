@@ -6,6 +6,7 @@ version: 3.2.0
 tags: [memory, context-management, productivity, agent-memory]
 repository: https://github.com/awrshift/claude-memory-kit
 license: MIT
+disable-model-invocation: true
 ---
 
 # Claude Memory Kit

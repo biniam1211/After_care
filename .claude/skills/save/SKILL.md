@@ -1,6 +1,7 @@
 ---
 name: save
 description: "Save a user-selected answer, decision, insight, or session summary into an Obsidian vault as one reviewed transaction. Use only when the user explicitly asks to preserve specific conversation content, not when they supply a file or URL to ingest. Triggers: /save, save this, save that answer, file this conversation, save this analysis, keep this insight, preserve this chat result."
+disable-model-invocation: true
 ---
 
 # Save selected conversation knowledge

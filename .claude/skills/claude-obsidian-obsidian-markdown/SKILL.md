@@ -1,6 +1,7 @@
 ---
 name: claude-obsidian-obsidian-markdown
 description: "Explain, draft, or validate Obsidian Flavored Markdown syntax: properties, wikilinks, embeds, callouts, tags, comments, highlights, block references, math, and Mermaid. Use when the user explicitly requests Obsidian note formatting or syntax help, not for general Markdown or broad vault operations."
+disable-model-invocation: true
 ---
 
 # Obsidian Flavored Markdown

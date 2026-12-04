@@ -1,6 +1,7 @@
 ---
 name: toolkit-django-patterns
 description: Django architecture patterns including DRF, ORM optimization, signals, middleware, and project structure
+disable-model-invocation: true
 ---
 
 # Django Patterns

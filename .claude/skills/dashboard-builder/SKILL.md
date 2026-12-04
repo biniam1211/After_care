@@ -4,6 +4,7 @@ description: Build monitoring dashboards that answer real operator questions for
 metadata:
   version: "1.0.0"
   origin: ECC direct-port adaptation
+disable-model-invocation: true
 ---
 
 # Dashboard Builder

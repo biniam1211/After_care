@@ -1,6 +1,7 @@
 ---
 name: monetization-strategy
 description: "Brainstorm 3-5 monetization strategies with audience fit, risks, and validation experiments. Use when exploring revenue models, evaluating pricing strategies, or deciding how to monetize a product."
+disable-model-invocation: true
 ---
 # Monetization Strategy
 

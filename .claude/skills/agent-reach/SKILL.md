@@ -21,6 +21,7 @@ description: >
   分类：search / social (小红书/推特/B站/V2EX/Reddit/Facebook/Instagram) / career(LinkedIn/Boss直聘) / dev(github) / web(网页/文章/RSS) / video(YouTube/B站/播客) / finance(雪球/股票)。
 metadata:
   homepage: https://github.com/Panniantong/Agent-Reach
+disable-model-invocation: true
 ---
 
 # Agent Reach — 互联网能力路由器

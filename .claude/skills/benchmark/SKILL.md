@@ -4,6 +4,7 @@ description: Measure performance baselines and detect regressions across browser
 license: MIT
 metadata:
   origin: ECC
+disable-model-invocation: true
 ---
 
 # Benchmark — Performance Baseline & Regression Detection

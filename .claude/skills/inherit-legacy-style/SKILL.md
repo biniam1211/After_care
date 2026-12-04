@@ -4,6 +4,7 @@ description: Prevent AI style drift on legacy projects by scanning the codebase 
 metadata:
   origin: community
 allowed-tools: Read, Glob, Grep, Bash, Edit, Write, AskUserQuestion
+disable-model-invocation: true
 ---
 
 # Inherit Legacy Style

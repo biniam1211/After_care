@@ -1,6 +1,7 @@
 ---
 name: notebooklm
 description: Install, authenticate, troubleshoot, and operate Gemini Notebook through the notebooklm-py CLI or typed async Python API. Use for notebook and source management, grounded chat and research, and artifact generation or download when the user mentions Gemini Notebook, notebooklm-py, the notebooklm CLI, or its Python API. Do not use for the generic Gemini API or unrelated content creation.
+disable-model-invocation: true
 ---
 
 # Gemini Notebook Automation

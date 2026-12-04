@@ -1,6 +1,7 @@
 ---
 name: tdd-mastery
 description: Test-driven development workflow with Red-Green-Refactor cycle across languages
+disable-model-invocation: true
 ---
 
 # TDD Mastery

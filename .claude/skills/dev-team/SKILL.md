@@ -4,6 +4,7 @@ description: Simulate a collaborative dev team session where multiple role-based
 metadata:
   origin: community
   inspired-by: bmad-method (party mode)
+disable-model-invocation: true
 ---
 
 # Dev Team

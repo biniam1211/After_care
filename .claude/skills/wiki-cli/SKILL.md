@@ -1,6 +1,7 @@
 ---
 name: wiki-cli
 description: "Detect and use the official Obsidian command-line interface for read-only vault access; use for wiki-cli, Obsidian CLI, Obsidian read, Obsidian search, vault transport, which transport, transport detection, backlinks, tags, or Obsidian command line. Mutations always go through the claude-obsidian transaction core."
+disable-model-invocation: true
 ---
 
 # Obsidian CLI read transport

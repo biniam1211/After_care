@@ -1,6 +1,7 @@
 ---
 name: toolkit-continuous-learning
 description: Auto-extract patterns from coding sessions, track corrections, and build reusable knowledge with confidence scoring
+disable-model-invocation: true
 ---
 
 # Continuous Learning

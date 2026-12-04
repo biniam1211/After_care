@@ -14,6 +14,7 @@ description: >-
   site from scratch.
 argument-hint: "<clone-dir or site-dir> [--phase reskin|directions|panel]"
 user-invocable: true
+disable-model-invocation: true
 ---
 
 # Remix Site

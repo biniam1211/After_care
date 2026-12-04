@@ -1,6 +1,7 @@
 ---
 name: toolkit-performance-optimization
 description: Web performance optimization including bundle analysis, lazy loading, caching strategies, and Core Web Vitals
+disable-model-invocation: true
 ---
 
 # Performance Optimization

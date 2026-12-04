@@ -3,6 +3,7 @@ name: cpp-coding-standards
 description: C++ coding standards based on the C++ Core Guidelines (isocpp.github.io). Use when writing, reviewing, or refactoring C++ code to enforce modern, safe, and idiomatic practices.
 metadata:
   origin: ECC
+disable-model-invocation: true
 ---
 
 # C++ Coding Standards (C++ Core Guidelines)

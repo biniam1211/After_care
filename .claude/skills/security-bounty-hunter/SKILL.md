@@ -4,6 +4,7 @@ description: Hunt for exploitable, bounty-worthy security issues in repositories
 metadata:
   version: "1.0.0"
   origin: ECC direct-port adaptation
+disable-model-invocation: true
 ---
 
 # Security Bounty Hunter

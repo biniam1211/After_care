@@ -8,6 +8,8 @@ Not vendored: `garrytan/gstack` (must be installed at `~/.claude/skills/gstack` 
 
 To update a repo, re-copy its skill folders from upstream.
 
+**How they load:** 56 core skills plus `skill-router` are auto-invocable. All others are set to `disable-model-invocation: true` so the skill list stays readable; reach them by typing `/<name>` or through `skill-router`, which maps every task to the right skill. A few long descriptions were shortened, and the seedance descriptions were quoted to fix invalid YAML.
+
 ## [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) — 25
 
 `addy-test-driven-development`, `api-and-interface-design`, `browser-testing-with-devtools`, `ci-cd-and-automation`, `code-review-and-quality`, `code-simplification`, `constraint-driven-development`, `context-engineering`, `debugging-and-error-recovery`, `deprecation-and-migration`, `documentation-and-adrs`, `doubt-driven-development`, `frontend-ui-engineering`, `git-workflow-and-versioning`, `idea-refine`, `incremental-implementation`, `interview-me`, `observability-and-instrumentation`, `performance-optimization`, `planning-and-task-breakdown`, `security-and-hardening`, `shipping-and-launch`, `source-driven-development`, `spec-driven-development`, `using-agent-skills`

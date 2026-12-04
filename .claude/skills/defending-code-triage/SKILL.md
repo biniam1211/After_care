@@ -21,6 +21,7 @@ allowed-tools:
   - Bash(ls:*)
   - Bash(wc:*)
   - Bash(python3 .claude/skills/_lib/checkpoint.py:*)
+disable-model-invocation: true
 ---
 
 # triage

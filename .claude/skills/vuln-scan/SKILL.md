@@ -21,6 +21,7 @@ allowed-tools:
   - Bash(wc:*)
   - Bash(head:*)
   - Bash(file:*)
+disable-model-invocation: true
 ---
 
 # /vuln-scan

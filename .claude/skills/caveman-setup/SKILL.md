@@ -4,6 +4,7 @@ description: >
   Wire a repository through the Caveman Cloud gateway so every LLM request is
   measured, with no behavior change. Use for "set up caveman" or adding LLM
   spend observability.
+disable-model-invocation: true
 ---
 
 You are wiring this repository through the Caveman gateway. Caveman is a

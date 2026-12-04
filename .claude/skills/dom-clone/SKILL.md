@@ -12,6 +12,7 @@ description: >-
   the markup and styling of this page", or the DOM half of a full site clone.
 argument-hint: "<url> | <output-dir with surface-map.json + ROUTING.md>"
 user-invocable: false
+disable-model-invocation: true
 ---
 
 # DOM Clone

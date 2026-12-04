@@ -1,6 +1,7 @@
 ---
 name: devops-automation
 description: CI/CD pipeline design with GitHub Actions, Docker, Kubernetes, Helm, and GitOps patterns
+disable-model-invocation: true
 ---
 
 # DevOps Automation

@@ -4,6 +4,7 @@ description: Security patterns for autonomous trading agents with wallet or tran
 metadata:
   version: "1.0.0"
   origin: ECC direct-port adaptation
+disable-model-invocation: true
 ---
 
 # LLM Trading Agent Security

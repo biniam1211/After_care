@@ -4,6 +4,7 @@ description: Eval-driven development (EDD) framework for AI coding sessions — 
 metadata:
   origin: ECC
 tools: Read, Write, Edit, Bash, Grep, Glob
+disable-model-invocation: true
 ---
 
 # Eval Harness Skill

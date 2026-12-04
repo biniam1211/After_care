@@ -1,6 +1,7 @@
 ---
 name: mcp-development
 description: MCP server development including tool design, resource endpoints, prompt templates, and transport configuration
+disable-model-invocation: true
 ---
 
 # MCP Development

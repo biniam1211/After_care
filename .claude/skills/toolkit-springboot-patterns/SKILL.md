@@ -1,6 +1,7 @@
 ---
 name: toolkit-springboot-patterns
 description: Spring Boot patterns including JPA repositories, REST controllers, layered services, and configuration
+disable-model-invocation: true
 ---
 
 # Spring Boot Patterns

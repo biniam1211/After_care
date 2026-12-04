@@ -20,6 +20,7 @@ description: >-
   "/site-teardown". Provide one or more target URLs.
 argument-hint: "<url1> [<url2> ...] [--analyze-only]"
 user-invocable: true
+disable-model-invocation: true
 ---
 
 # Clone Site

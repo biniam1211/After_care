@@ -24,6 +24,7 @@ allowed-tools:
   - Bash(cat:*)
   - AskUserQuestion
   - Task
+disable-model-invocation: true
 ---
 
 # threat-model

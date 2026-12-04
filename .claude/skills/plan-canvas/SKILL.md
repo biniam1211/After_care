@@ -4,6 +4,7 @@ description: Open plans and HTML artifacts in a local browser canvas where the h
 metadata:
   version: "1.0.0"
   origin: ECC
+disable-model-invocation: true
 ---
 
 # Plan Canvas
