@@ -150,16 +150,28 @@ export function ResourceDetail({ id, onBack, profile, resources = RESOURCES }) {
         )}
 
         <Card style={{ padding: 4 }}>
-          <Row icon="pin" tone={r.catColor} label="Where" value={r.meta} />
+          <Row icon="pin" tone={r.catColor} label="Where" value={r.meta} last={!r.phone && !(r.sites && r.sites.length)} />
           {r.phone && (
             <Row
               icon="phone"
               tone={r.catColor}
               label={contactHref(r)?.kind === "sms" ? "Text" : "Call"}
               value={r.phone}
-              last
+              last={!(r.sites && r.sites.length)}
             />
           )}
+          {Array.isArray(r.sites)
+            ? r.sites.map((site, i) => (
+                <Row
+                  key={site.phone}
+                  icon="phone"
+                  tone={r.catColor}
+                  label={site.city}
+                  value={site.phone}
+                  last={i === r.sites.length - 1}
+                />
+              ))
+            : null}
         </Card>
 
         <div style={{ marginTop: 20, display: "flex", flexDirection: "column", gap: 11 }}>
@@ -174,6 +186,24 @@ export function ResourceDetail({ id, onBack, profile, resources = RESOURCES }) {
               </a>
             );
           })()}
+          {!r.phone && Array.isArray(r.sites)
+            ? r.sites.map((site) => {
+                const c = contactHref({ phone: site.phone });
+                if (!c) return null;
+                return (
+                  <a key={site.phone} href={c.href} style={{ textDecoration: "none" }}>
+                    <Button full variant="primary" icon="phone">
+                      Call {site.city}
+                    </Button>
+                  </a>
+                );
+              })
+            : null}
+          {r.url ? (
+            <a href={r.url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>
+              <Button full variant="ghost" icon="arrowR">Official website</Button>
+            </a>
+          ) : null}
           <Button full variant="ghost" icon="pin">Get directions</Button>
         </div>
 

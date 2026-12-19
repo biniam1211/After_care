@@ -3,6 +3,7 @@
 // Ported from the Claude Design prototype. Exported as ES modules.
 // ───────────────────────────────────────────────────────────
 import { GENERATED_RESOURCES } from "@/components/resources.generated";
+import { COVENANT_CA_GET_HELP, COVENANT_CA_SITES } from "@/lib/covenant-california";
 
 // Suggested chat prompts (chips shown on empty chat)
 export const CHAT_SUGGESTIONS = [
@@ -234,8 +235,10 @@ const CURATED_RESOURCES = {
     blurb:
       "24/7 emergency shelter for youth 18–24. Call the nearest official site: Los Angeles 323-461-3131 · Anaheim 562-379-4110 · Oakland 510-379-1010 · Hayward 510-295-4030 · Santa Clara 408-703-9503.",
     meta: "Open 24/7 · official CA site numbers", phone: null, tag: "Open 24/7",
-    url: "https://covenanthousecalifornia.org/get-help",
+    url: COVENANT_CA_GET_HELP,
     ages: "18-24",
+    open247: true,
+    sites: COVENANT_CA_SITES.map((s) => ({ city: s.city, phone: s.phone })),
   },
   "211": {
     name: "211 California", cat: "Crisis", catColor: "panic",

@@ -277,6 +277,17 @@ function DirectoryInner() {
                         {contact.label}
                       </a>
                     )}
+                    {!contact && Array.isArray(r.sites)
+                      ? r.sites.map((site) => {
+                          const siteContact = contactHref({ phone: site.phone });
+                          if (!siteContact) return null;
+                          return (
+                            <a key={site.phone} className="mk-btn mk-btn-primary" href={siteContact.href}>
+                              Call {site.city}
+                            </a>
+                          );
+                        })
+                      : null}
                     {r.url && (
                       <a
                         className="mk-btn mk-btn-ghost"

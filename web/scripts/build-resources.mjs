@@ -448,78 +448,109 @@ const main = () => {
     {
       id: "covenant",
       name: "Covenant House California",
+      cat: "Housing",
+      catColor: "sky",
       phone: null,
       blurb:
         "24/7 shelter and crisis help for youth ages 18-24. Call the nearest official site: Los Angeles 323-461-3131 · Anaheim 562-379-4110 · Oakland 510-379-1010 · Hayward 510-295-4030 · Santa Clara 408-703-9503.",
+      meta: "Open 24/7 · official CA site numbers",
       url: "https://covenanthousecalifornia.org/get-help",
       sourceUrl: "https://covenanthousecalifornia.org/get-help",
       counties: ["Los Angeles", "Orange", "Alameda", "Santa Clara"],
       ages: "18-24",
+      open247: true,
+      sites: [
+        { city: "Los Angeles", phone: "323-461-3131" },
+        { city: "Anaheim", phone: "562-379-4110" },
+        { city: "Oakland", phone: "510-379-1010" },
+        { city: "Hayward", phone: "510-295-4030" },
+        { city: "Santa Clara", phone: "408-703-9503" },
+      ],
       keywords: ["shelter", "homeless", "covenant house", "youth"],
     },
     {
       id: "covenant-los-angeles",
       name: "Covenant House California — Los Angeles",
+      cat: "Housing",
+      catColor: "sky",
       phone: "323-461-3131",
       blurb:
         "24/7 Los Angeles site for youth ages 18-24. Official get-help page lists this number for the Hollywood shelter.",
+      meta: "Call · 24/7 · Los Angeles",
       url: "https://covenanthousecalifornia.org/get-help",
       sourceUrl: "https://covenanthousecalifornia.org/get-help",
       counties: ["Los Angeles"],
       county: "Los Angeles",
       ages: "18-24",
+      open247: true,
       keywords: ["shelter", "homeless", "covenant house", "los angeles"],
     },
     {
       id: "covenant-anaheim",
       name: "Covenant House California — Anaheim",
+      cat: "Housing",
+      catColor: "sky",
       phone: "562-379-4110",
       blurb:
         "24/7 Anaheim site for youth ages 18-24. Official get-help page lists this number for Orange County.",
+      meta: "Call · 24/7 · Anaheim",
       url: "https://covenanthousecalifornia.org/get-help",
       sourceUrl: "https://covenanthousecalifornia.org/get-help",
       counties: ["Orange"],
       county: "Orange",
       ages: "18-24",
+      open247: true,
       keywords: ["shelter", "homeless", "covenant house", "anaheim", "orange"],
     },
     {
       id: "covenant-oakland",
       name: "Covenant House California — Oakland",
+      cat: "Housing",
+      catColor: "sky",
       phone: "510-379-1010",
       blurb:
         "24/7 Oakland site for youth ages 18-24. Official get-help page lists this number for the Bay Area shelter.",
+      meta: "Call · 24/7 · Oakland",
       url: "https://covenanthousecalifornia.org/get-help",
       sourceUrl: "https://covenanthousecalifornia.org/get-help",
       counties: ["Alameda"],
       county: "Alameda",
       ages: "18-24",
+      open247: true,
       keywords: ["shelter", "homeless", "covenant house", "oakland", "alameda"],
     },
     {
       id: "covenant-hayward",
       name: "Covenant House California — Hayward",
+      cat: "Housing",
+      catColor: "sky",
       phone: "510-295-4030",
       blurb:
         "24/7 Hayward site for youth ages 18-24. Official get-help page lists this number for the Hayward shelter.",
+      meta: "Call · 24/7 · Hayward",
       url: "https://covenanthousecalifornia.org/get-help",
       sourceUrl: "https://covenanthousecalifornia.org/get-help",
       counties: ["Alameda"],
       county: "Alameda",
       ages: "18-24",
+      open247: true,
       keywords: ["shelter", "homeless", "covenant house", "hayward", "alameda"],
     },
     {
       id: "covenant-santa-clara",
       name: "Covenant House California — Santa Clara",
+      cat: "Housing",
+      catColor: "sky",
       phone: "408-703-9503",
       blurb:
         "24/7 Santa Clara site for youth ages 18-24. Official get-help page lists this number for Santa Clara County.",
+      meta: "Call · 24/7 · Santa Clara",
       url: "https://covenanthousecalifornia.org/get-help",
       sourceUrl: "https://covenanthousecalifornia.org/get-help",
       counties: ["Santa Clara"],
       county: "Santa Clara",
       ages: "18-24",
+      open247: true,
       keywords: ["shelter", "homeless", "covenant house", "santa clara"],
     },
     {
@@ -530,6 +561,16 @@ const main = () => {
       keywords: ["toolkit", "transition", "education"],
     },
   ];
+
+  const extraOpen247 = (e, existing) =>
+    e.open247 ??
+    existing?.open247 ??
+    (OPEN_247_IDS.has(e.id) || /24\/7|24-7|around the clock/i.test(e.blurb || existing?.blurb || ""));
+
+  const extraMeta = (e, existing) =>
+    e.meta ||
+    existing?.meta ||
+    (e.phone && e.county ? `Call · ${e.county}` : buildMeta("", e.phone || "", e.url || "", null));
 
   for (const e of extras) {
     if (seen.has(e.id) || out[e.id]) {
@@ -543,6 +584,10 @@ const main = () => {
           languages: ["en"],
           ages: e.ages || out[e.id].ages || "14-26",
           situations: [],
+          cat: e.cat || out[e.id].cat || "Essentials",
+          catColor: e.catColor || out[e.id].catColor || "mint",
+          meta: extraMeta(e, out[e.id]),
+          open247: extraOpen247(e, out[e.id]),
           verifiedDate: TODAY,
           status: "verified",
           tag: "Verified",
@@ -571,6 +616,10 @@ const main = () => {
       reportMailto: `mailto:hello@aftercare.app?subject=${encodeURIComponent(`Outdated listing: ${e.name}`)}`,
       ...e,
       ages: e.ages || "14-26",
+      cat: e.cat || "Essentials",
+      catColor: e.catColor || "mint",
+      meta: extraMeta(e, null),
+      open247: extraOpen247(e, null),
     };
   }
 

@@ -174,21 +174,76 @@ function PanicCall({ id, primary }) {
   const catalog = RESOURCES[id];
   const name = national?.name || catalog?.name;
   const phone = national?.phone || catalog?.phone;
+  const sites = national?.sites || catalog?.sites;
+  const url = national?.url || catalog?.url;
+  const meta = national?.note || catalog?.meta || "";
+  if (!name) return null;
+
+  const cardBg = primary ? "var(--panic)" : "#fff";
+  const titleColor = primary ? "#fff" : "var(--ink)";
+  const metaColor = primary ? "rgba(255,255,255,.85)" : "var(--ink-soft)";
+
+  if (Array.isArray(sites) && sites.length) {
+    return (
+      <div style={{ background: cardBg, borderRadius: 18, padding: "15px 16px",
+        boxShadow: primary ? "var(--shadow-fab)" : "0 8px 24px rgba(0,0,0,.18)" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 14, minHeight: 44 }}>
+          <div style={{ width: 46, height: 46, borderRadius: 13, background: primary ? "rgba(255,255,255,.2)" : "var(--panic-soft)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+            <Icon name="phone" size={22} color={primary ? "#fff" : "var(--panic)"} sw={2.2} />
+          </div>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ fontFamily: "var(--display)", fontWeight: 700, fontSize: 16, color: titleColor, letterSpacing: -0.2 }}>{name}</div>
+            <div style={{ fontSize: 13, color: metaColor, marginTop: 1, fontWeight: 600 }}>{meta}</div>
+          </div>
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 6, marginTop: 10 }}>
+          {sites.map((site) => (
+            <a
+              key={site.phone}
+              href={`tel:${String(site.phone || "").replace(/[^\d+]/g, "")}`}
+              style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", minHeight: 44, color: titleColor }}
+            >
+              <Icon name="phone" size={18} color={primary ? "#fff" : "var(--panic)"} sw={2.2} />
+              <span style={{ flex: 1, fontSize: 14.5, lineHeight: 1.35 }}>
+                <b>{site.city}</b>
+                <span style={{ display: "block", fontSize: 13, color: metaColor, fontWeight: 600 }}>{site.phone}</span>
+              </span>
+            </a>
+          ))}
+        </div>
+        {url ? (
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ display: "flex", alignItems: "center", minHeight: 44, marginTop: 4, color: titleColor, fontWeight: 700, fontSize: 13.5, textDecoration: "underline" }}
+          >
+            Official get-help page
+          </a>
+        ) : null}
+      </div>
+    );
+  }
+
   const href = phone
     ? `tel:${phone.replace(/[^\d+]/g, "")}`
-    : national?.url || catalog?.url;
-  const meta = national?.note || catalog?.meta || "";
-  if (!name || !href) return null;
+    : url;
+  if (!href) return null;
+  const external = !phone && Boolean(url);
   return (
-    <a href={href} style={{ textDecoration: "none", display: "block" }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 14, background: primary ? "var(--panic)" : "#fff", borderRadius: 18, padding: "15px 16px",
+    <a
+      href={href}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      style={{ textDecoration: "none", display: "block" }}
+    >
+      <div style={{ display: "flex", alignItems: "center", gap: 14, background: cardBg, borderRadius: 18, padding: "15px 16px",
         boxShadow: primary ? "var(--shadow-fab)" : "0 8px 24px rgba(0,0,0,.18)", minHeight: 44 }}>
         <div style={{ width: 46, height: 46, borderRadius: 13, background: primary ? "rgba(255,255,255,.2)" : "var(--panic-soft)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
           <Icon name="phone" size={22} color={primary ? "#fff" : "var(--panic)"} sw={2.2} />
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontFamily: "var(--display)", fontWeight: 700, fontSize: 16, color: primary ? "#fff" : "var(--ink)", letterSpacing: -0.2 }}>{name}</div>
-          <div style={{ fontSize: 13, color: primary ? "rgba(255,255,255,.85)" : "var(--ink-soft)", marginTop: 1, fontWeight: 600 }}>{meta}</div>
+          <div style={{ fontFamily: "var(--display)", fontWeight: 700, fontSize: 16, color: titleColor, letterSpacing: -0.2 }}>{name}</div>
+          <div style={{ fontSize: 13, color: metaColor, marginTop: 1, fontWeight: 600 }}>{meta}</div>
         </div>
         <span style={{ fontFamily: "var(--display)", fontWeight: 800, fontSize: 15, color: primary ? "#fff" : "var(--panic)" }}>{phone || "Open"}</span>
       </div>

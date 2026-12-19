@@ -483,6 +483,17 @@ export default function ServicesPage() {
                           </a>
                         );
                       })()
+                    ) : Array.isArray(item.sites) && item.sites.length ? (
+                      item.sites.map((site) => {
+                        const c = contactHref({ phone: site.phone });
+                        if (!c) return null;
+                        return (
+                          <a key={site.phone} href={c.href} className="sv-card-btn sv-card-btn-call">
+                            <Icon name="phone" size={16} color="currentColor" sw={2} />
+                            Call {site.city}
+                          </a>
+                        );
+                      })
                     ) : (
                       <span className="sv-card-btn sv-card-btn-call" style={{ opacity: 0.6 }}>
                         Online Only
