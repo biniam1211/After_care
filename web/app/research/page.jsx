@@ -140,7 +140,7 @@ export default function Research() {
             <ul>
               <li>
                 <a
-                  href="https://www.ed.gov/sites/ed/files/about/inits/ed/foster-care/youth-transition-toolkit.pdf"
+                  href="https://www.ed.gov/sites/ed/files/2020/07/youth-transition-toolkit.pdf"
                   rel="noopener noreferrer"
                   target="_blank"
                 >
@@ -149,7 +149,7 @@ export default function Research() {
               </li>
               <li>
                 <a
-                  href="https://www.ed.gov/teaching-and-administration/supporting-students/special-populations/students-foster-care/students-in-foster-care"
+                  href="https://www.ed.gov/sites/ed/files/2020/07/youth-transition-toolkit.pdf"
                   rel="noopener noreferrer"
                   target="_blank"
                 >

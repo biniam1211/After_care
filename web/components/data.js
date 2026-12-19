@@ -232,7 +232,7 @@ const CURATED_RESOURCES = {
   covenant: {
     name: "Covenant House California", cat: "Housing", catColor: "sky",
     blurb: "24/7 emergency shelter & crisis care for youth 18–24. Walk in any time.",
-    meta: "Open now · 1.2 mi · Hollywood", phone: "1-800-388-3888", tag: "Open 24/7",
+    meta: "Open now · 1.2 mi · Hollywood", phone: "323-461-3131", tag: "Open 24/7",
   },
   "211": {
     name: "211 California", cat: "Crisis", catColor: "panic",
@@ -279,7 +279,7 @@ const CURATED_RESOURCES = {
     name: "ED Foster Care Transition Toolkit", cat: "Education", catColor: "sky",
     blurb: "Public-domain U.S. Department of Education guide (May 2016) on transition planning, school, jobs, money, documents, housing, health, and transportation.",
     meta: "PDF · Public domain", phone: null, tag: "Federal guide",
-    url: "https://www.ed.gov/sites/ed/files/about/inits/ed/foster-care/youth-transition-toolkit.pdf",
+    url: "https://www.ed.gov/sites/ed/files/2020/07/youth-transition-toolkit.pdf",
   },
   jbay: {
     name: "John Burton Advocates for Youth", cat: "Education", catColor: "sky",

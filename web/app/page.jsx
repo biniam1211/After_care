@@ -4,7 +4,6 @@ import {
   OrgNav,
   OrgFooter,
   CrisisStrip,
-  ORG_STATUS,
 } from "@/components/site-chrome";
 import {
   FOUNDER_JOURNEY,
@@ -20,6 +19,8 @@ import { SiteSearch } from "@/components/site-search";
 import { TaskPaths } from "@/components/task-paths";
 import { CountyMosaic } from "@/components/county-mosaic";
 import { CitedAskDemo } from "@/components/cited-ask-demo";
+import { HomeHeroCopy } from "@/components/home-hero-copy";
+import { UntranslatedBannerClient } from "@/components/untranslated-banner-client";
 import "./marketing.css";
 
 export const metadata = {
@@ -77,28 +78,9 @@ export default function HomePage() {
               <br />
               <em>Ask. Find. Go.</em>
             </h1>
-            <p className="mk-deck">
-              Type what you need. Jump to a real phone number or official link in
-              two taps. Built by a former foster youth — with sources you can check.
-            </p>
+            <UntranslatedBannerClient />
             <SiteSearch autoFocus />
-            <div className="mk-cta-row">
-              <Link href="/directory" className="mk-btn mk-btn-primary">
-                Open the directory
-              </Link>
-              <Link
-                href="/app"
-                className="mk-btn mk-btn-ghost"
-                style={{ color: "#f3e6cc", borderColor: "#f3e6cc" }}
-              >
-                Ask the navigator
-              </Link>
-            </div>
-            <div className="mk-hero-meta">
-              <span>No caseworker required</span>
-              <span>ZIP stays in your browser</span>
-              <span>{ORG_STATUS}</span>
-            </div>
+            <HomeHeroCopy />
           </div>
         </div>
       </header>

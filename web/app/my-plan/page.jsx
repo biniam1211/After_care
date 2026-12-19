@@ -6,7 +6,7 @@
  */
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   OrgNav,
   OrgFooter,
@@ -21,6 +21,8 @@ import {
   emptyPlan,
   encodeShare,
   loadPlan,
+  mergePlans,
+  planHasChoices,
   savePlan,
   toggleQuest,
   toggleResource,
@@ -30,31 +32,41 @@ import "../marketing.css";
 
 function MyPlanInner() {
   const { t } = useLocale();
+  const router = useRouter();
   const searchParams = useSearchParams();
   const [plan, setPlan] = useState(emptyPlan);
   const [shareNote, setShareNote] = useState("");
+  const [pendingShare, setPendingShare] = useState(null);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
+    const loaded = loadPlan();
     const token = searchParams.get("share");
     if (token) {
       const shared = decodeShare(token);
       if (shared) {
-        const saved = savePlan(shared);
-        setPlan(saved);
-        setShareNote("Loaded a shared plan on this device (no name was included).");
+        if (planHasChoices(loaded)) {
+          setPlan(loaded);
+          setPendingShare(shared);
+          setShareNote("This device already has a plan. Choose keep, merge, or replace.");
+        } else {
+          setPlan(savePlan(shared));
+          setShareNote("Loaded a shared plan on this device (no name was included).");
+        }
+        router.replace("/my-plan");
         return;
       }
     }
     const ageParam = searchParams.get("age");
-    const loaded = loadPlan();
-    if (ageParam && /^\d{1,2}$/.test(ageParam)) {
+    if (ageParam && /^\d{1,2}$/.test(ageParam) && !loaded.age) {
       setPlan(savePlan({ ...loaded, age: ageParam }));
+      router.replace("/my-plan");
       return;
     }
     setPlan(loaded);
-  }, [searchParams]);
+    if (ageParam) router.replace("/my-plan");
+  }, [searchParams, router]);
 
   const savedResources = useMemo(
     () => plan.resources.map((id) => [id, RESOURCES[id]]).filter(([, r]) => r),
@@ -134,6 +146,44 @@ function MyPlanInner() {
             <p className="mk-lead" role="status">
               {shareNote}
             </p>
+          )}
+          {pendingShare && (
+            <div className="mk-cta-row" role="group" aria-label="Shared plan choices">
+              <button
+                type="button"
+                className="mk-btn mk-btn-ghost"
+                onClick={() => {
+                  setPendingShare(null);
+                  setShareNote("Kept the plan already on this device.");
+                }}
+              >
+                Keep my plan
+              </button>
+              <button
+                type="button"
+                className="mk-btn mk-btn-ghost"
+                onClick={() => {
+                  const merged = savePlan(mergePlans(plan, pendingShare));
+                  setPlan(merged);
+                  setPendingShare(null);
+                  setShareNote("Merged the shared plan with what was already on this device.");
+                }}
+              >
+                Merge
+              </button>
+              <button
+                type="button"
+                className="mk-btn mk-btn-primary"
+                onClick={() => {
+                  const saved = savePlan(pendingShare);
+                  setPlan(saved);
+                  setPendingShare(null);
+                  setShareNote("Replaced this device’s plan with the shared one (no name was included).");
+                }}
+              >
+                Replace
+              </button>
+            </div>
           )}
         </div>
       </header>

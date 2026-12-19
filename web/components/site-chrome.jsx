@@ -61,12 +61,68 @@ export function VerificationBadge({ verified }) {
   );
 }
 
+/**
+ * Always-on crisis numbers as tap-to-call / tap-to-text links.
+ * Crisis Text must stay sms: so mobile data detectors do not treat 741741 as voice.
+ */
+function CrisisBannerLinks() {
+  const { locale } = useLocale();
+  const es = locale === "es";
+  return (
+    <>
+      {es ? "¿Crisis? " : "Crisis? "}
+      <a href="tel:988">988</a>
+      {" · "}
+      <a href="tel:18003883888">Covenant House</a>
+      {" · "}
+      <a href="tel:18664887386">Trevor</a>
+      {" · "}
+      <a href="sms:741741">{es ? "Crisis Text 741741" : "Crisis Text 741741"}</a>
+      {" · "}
+      <a href="tel:18007862929">1-800-RUNAWAY</a>
+      {" · "}
+      <a href="tel:18883737888">{es ? "Trata" : "Trafficking hotline"}</a>
+      {" · "}
+      <a href="tel:211">211</a>
+    </>
+  );
+}
+
 /** Persistent crisis numbers on every org page. */
 export function CrisisStrip() {
-  const { t } = useLocale();
+  const { locale } = useLocale();
+  const es = locale === "es";
   return (
-    <div className="mk-crisis" role="region" aria-label="Crisis hotlines">
-      <div className="mk-wrap">{t("crisis.strip")}</div>
+    <div className="mk-crisis" role="region" aria-label={es ? "Líneas de crisis" : "Crisis hotlines"}>
+      <div className="mk-wrap">
+        {es ? (
+          <>
+            <b>¿Peligro ahora?</b> Llama o envía mensaje al <a href="tel:988">988</a>{" "}
+            (Suicide &amp; Crisis Lifeline). ¿Sin dónde dormir? Covenant House{" "}
+            <a href="tel:18003883888">1-800-388-3888</a>. Jóvenes LGBTQ+: Trevor
+            Project <a href="tel:18664887386">1-866-488-7386</a>. Crisis Text:{" "}
+            escribe HOME al <a href="sms:741741">741741</a>. Si te fugaste: National
+            Runaway Safeline <a href="tel:18007862929">1-800-RUNAWAY</a>. Trata:
+            National Human Trafficking Hotline{" "}
+            <a href="tel:18883737888">1-888-373-7888</a>. Ayuda local:{" "}
+            <a href="tel:211">211</a>. Si alguien está en peligro, llama al{" "}
+            <a href="tel:911">911</a>.
+          </>
+        ) : (
+          <>
+            <b>In danger right now?</b> Call or text <a href="tel:988">988</a>{" "}
+            (Suicide &amp; Crisis Lifeline). Nowhere to sleep? Covenant House{" "}
+            <a href="tel:18003883888">1-800-388-3888</a>. LGBTQ+ youth: Trevor
+            Project <a href="tel:18664887386">1-866-488-7386</a>. Crisis Text Line:{" "}
+            text HOME to <a href="sms:741741">741741</a>. Runaway / leaving: National
+            Runaway Safeline <a href="tel:18007862929">1-800-RUNAWAY</a>. Trafficking:
+            National Human Trafficking Hotline{" "}
+            <a href="tel:18883737888">1-888-373-7888</a>. Local help:{" "}
+            <a href="tel:211">211</a>. If someone is being hurt, call{" "}
+            <a href="tel:911">911</a>.
+          </>
+        )}
+      </div>
     </div>
   );
 }
@@ -87,7 +143,9 @@ export function OrgNav() {
 
   return (
     <nav className="mk-nav" aria-label="Primary">
-      <div className="mk-nav-crisis">{t("crisis.banner")}</div>
+      <div className="mk-nav-crisis">
+        <CrisisBannerLinks />
+      </div>
       <div className="mk-wrap">
         <div className="mk-nav-inner">
           <Link href="/" className="mk-brand">

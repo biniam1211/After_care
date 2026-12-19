@@ -21,6 +21,12 @@ export const DICT = {
     "search.label": "What do you need?",
     "search.placeholder": "Try: kicked out, ID, food, Medi-Cal, court…",
     "search.privacy": "Search stays on this device — we don't save what you type.",
+    "hero.deck":
+      "Type what you need. Jump to a real phone number or official link in two taps. Built by a former foster youth — with sources you can check.",
+    "hero.directory": "Open the directory",
+    "hero.ask": "Ask the navigator",
+    "hero.noWorker": "No caseworker required",
+    "hero.zip": "ZIP stays in your browser",
     "search.empty": "Nothing matched. Try crisis lines, the directory, or dial 211.",
     "crisis.banner":
       "Crisis? 988 · Covenant House · Trevor · Crisis Text 741741 · 1-800-RUNAWAY · Trafficking hotline · 211",
@@ -80,6 +86,12 @@ export const DICT = {
     "search.label": "¿Qué necesitas?",
     "search.placeholder": "Prueba: me echaron, ID, comida, Medi-Cal, corte…",
     "search.privacy": "La búsqueda queda en este dispositivo — no guardamos lo que escribes.",
+    "hero.deck":
+      "Escribe lo que necesitas. Llega a un teléfono real o a un enlace oficial en dos toques. Hecho por un exjoven de crianza — con fuentes que puedes revisar.",
+    "hero.directory": "Abrir el directorio",
+    "hero.ask": "Preguntar al navegador",
+    "hero.noWorker": "No hace falta un trabajador social",
+    "hero.zip": "El ZIP se queda en tu navegador",
     "search.empty": "Sin resultados. Prueba líneas de crisis, el directorio, o marca el 211.",
     "crisis.banner":
       "¿Crisis? 988 · Covenant House · Trevor · Crisis Text 741741 · 1-800-RUNAWAY · Trata · 211",

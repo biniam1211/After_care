@@ -150,3 +150,33 @@ export function toggleQuest(plan, questSlug) {
   else set.add(questSlug);
   return savePlan({ ...plan, quests: [...set] });
 }
+
+/**
+ * True when the device already has saved plan choices.
+ * @param {MyPlan} plan
+ * @returns {boolean}
+ */
+export function planHasChoices(plan) {
+  const p = normalizePlan(plan);
+  return Boolean(
+    p.age || p.county || p.resources.length || p.quests.length || p.checklist.length
+  );
+}
+
+/**
+ * Union two plans. Incoming age/county win only when set.
+ * @param {MyPlan} local
+ * @param {MyPlan} incoming
+ * @returns {MyPlan}
+ */
+export function mergePlans(local, incoming) {
+  const a = normalizePlan(local);
+  const b = normalizePlan(incoming);
+  return normalizePlan({
+    age: b.age || a.age,
+    county: b.county || a.county,
+    resources: [...a.resources, ...b.resources],
+    quests: [...a.quests, ...b.quests],
+    checklist: [...a.checklist, ...b.checklist],
+  });
+}

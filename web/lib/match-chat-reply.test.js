@@ -60,5 +60,6 @@ describe("matchChatReply", () => {
   it("keeps ordinary credit-union banking questions on bank", () => {
     expect(matchChatReply("Can I check my credit union hours?", noCrisis)).toBe("bank");
     expect(matchChatReply("How do I join a credit union?", noCrisis)).toBe("bank");
+    expect(matchChatReply("check my credit union", noCrisis)).toBe("bank");
   });
 });

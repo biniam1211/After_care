@@ -18,9 +18,12 @@ export function CitedAskDemo() {
   const [situation, setSituation] = useState("");
   const [reply, setReply] = useState(null);
 
-  const ask = (text) => {
+  const ask = (text, ctx = {}) => {
     const message = text || q;
     if (!message.trim()) return;
+    const nextAge = ctx.age ?? age;
+    const nextCounty = ctx.county ?? county;
+    const nextSituation = ctx.situation ?? situation;
     if (detectCrisis(message)) {
       setReply({
         answer:
@@ -34,7 +37,25 @@ export function CitedAskDemo() {
       });
       return;
     }
-    setReply(buildCitedAskReply(message, { age, county, situation }));
+    setReply(
+      buildCitedAskReply(message, {
+        age: nextAge,
+        county: nextCounty,
+        situation: nextSituation,
+      })
+    );
+  };
+
+  const applyFollowup = (field, value) => {
+    if (!value) return;
+    if (field === "age") setAge(value);
+    if (field === "county") setCounty(value);
+    if (field === "situation") setSituation(value);
+    ask(q, {
+      age: field === "age" ? value : age,
+      county: field === "county" ? value : county,
+      situation: field === "situation" ? value : situation,
+    });
   };
 
   return (
@@ -121,21 +142,50 @@ export function CitedAskDemo() {
           {reply.followups?.length > 0 && (
             <div className="mk-followups">
               <h3>Help me narrow it</h3>
-              <div className="mk-cta-row">
-                {reply.followups.map((f) => (
-                  <button
-                    key={f}
-                    type="button"
-                    className="mk-btn mk-btn-ghost"
-                    onClick={() => {
-                      setQ((prev) => `${prev} (${f})`);
-                      ask(`${q} ${f}`);
-                    }}
-                  >
-                    {f}
-                  </button>
-                ))}
-              </div>
+              {reply.followups.map((f) => (
+                <div key={f.field} className="mk-followup-group">
+                  <p className="mk-lead">{f.prompt}</p>
+                  {f.options ? (
+                    <div className="mk-cta-row">
+                      {f.options.map((opt) => (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          className="mk-btn mk-btn-ghost"
+                          onClick={() => applyFollowup(f.field, opt.value)}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="mk-search-box">
+                      <input
+                        id={`cited-followup-${f.field}`}
+                        defaultValue={county}
+                        placeholder="e.g. Orange"
+                        maxLength={40}
+                        aria-label={f.prompt}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            applyFollowup("county", e.currentTarget.value.trim());
+                          }
+                        }}
+                      />
+                      <button
+                        type="button"
+                        className="mk-btn mk-btn-ghost"
+                        onClick={() => {
+                          const el = document.getElementById(`cited-followup-${f.field}`);
+                          applyFollowup("county", el && "value" in el ? String(el.value).trim() : "");
+                        }}
+                      >
+                        Use county
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ))}
             </div>
           )}
           <p className="mk-lead">

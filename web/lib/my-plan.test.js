@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { decodeShare, encodeShare, emptyPlan, normalizePlan } from "./my-plan.js";
+import {
+  decodeShare,
+  encodeShare,
+  emptyPlan,
+  mergePlans,
+  normalizePlan,
+  planHasChoices,
+} from "./my-plan.js";
 
 describe("my-plan share encoding", () => {
   it("round-trips non-PII plan fields", () => {
@@ -24,5 +31,21 @@ describe("my-plan share encoding", () => {
 
   it("empty plan has version 1", () => {
     expect(emptyPlan().version).toBe(1);
+  });
+});
+
+describe("my-plan merge", () => {
+  it("detects an existing local plan", () => {
+    expect(planHasChoices(emptyPlan())).toBe(false);
+    expect(planHasChoices(normalizePlan({ resources: ["211"] }))).toBe(true);
+  });
+
+  it("unions resource ids without dropping local saves", () => {
+    const local = normalizePlan({ age: "18", resources: ["211"] });
+    const shared = normalizePlan({ age: "17", resources: ["988"], county: "Orange" });
+    const merged = mergePlans(local, shared);
+    expect(merged.age).toBe("17");
+    expect(merged.county).toBe("Orange");
+    expect(merged.resources).toEqual(["211", "988"]);
   });
 });

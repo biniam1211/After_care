@@ -21,6 +21,9 @@ describe("buildCitedAskReply", () => {
     expect(reply.refuseGuess).toBe(false);
     expect(reply.citations.length).toBeGreaterThan(0);
     expect(reply.followups.length).toBeGreaterThan(0);
+    expect(reply.followups[0]).toEqual(
+      expect.objectContaining({ field: "age", options: expect.any(Array) })
+    );
   });
 
   it("refuses to guess when nothing matches", () => {
@@ -37,5 +40,14 @@ describe("buildCitedAskReply", () => {
   it("answers ID / documents kid-style questions", () => {
     const reply = buildCitedAskReply("I need my birth certificate and social security card");
     expect(reply.steps.length).toBeGreaterThan(0);
+  });
+
+  it("drops follow-ups once age, county, and situation are set", () => {
+    const reply = buildCitedAskReply("I'm hungry and need food stamps", {
+      age: "18-20",
+      county: "Los Angeles",
+      situation: "money",
+    });
+    expect(reply.followups).toEqual([]);
   });
 });

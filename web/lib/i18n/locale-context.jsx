@@ -37,16 +37,25 @@ const LocaleContext = createContext({
  * @param {{ children: import('react').ReactNode }} props
  */
 export function LocaleProvider({ children }) {
-  const [locale, setLocaleState] = useState(readStoredLocale);
+  // Always start at English so SSR HTML matches the first client render.
+  // Stored preference is applied after mount.
+  const [locale, setLocaleState] = useState("en");
+  const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
+    setLocaleState(readStoredLocale());
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
     try {
       localStorage.setItem(STORAGE_KEY, locale);
       document.documentElement.lang = locale;
     } catch {
       /* ignore */
     }
-  }, [locale]);
+  }, [locale, hydrated]);
 
   const setLocale = useCallback((l) => {
     if (l === "en" || l === "es") setLocaleState(l);

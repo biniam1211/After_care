@@ -3,13 +3,14 @@
  * Usage: node scripts/check-resource-links.mjs
  * Exit 1 if any verified listing's URL fails (network errors → needs_review note).
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const GEN = join(here, "..", "components", "resources.generated.js");
 const REPORT = join(here, "..", "..", "docs", "research", "verification-report.md");
+const REMOVED = join(here, "..", "..", "docs", "research", "removed-listings.md");
 
 const src = readFileSync(GEN, "utf8");
 const json = src.slice(src.indexOf("{"));
@@ -31,22 +32,45 @@ async function checkUrl(url) {
       method: "HEAD",
       redirect: "follow",
       signal: ctrl.signal,
-      headers: { "user-agent": "AfterCareLinkCheck/1.0" },
+      headers: {
+        "user-agent":
+          "Mozilla/5.0 (compatible; AfterCareLinkCheck/1.0; +https://aftercare.app)",
+        accept: "text/html,application/pdf,*/*",
+      },
     });
     clearTimeout(t);
-    if (res.status === 405 || res.status === 403) {
+    if (!res.ok) {
       const getRes = await fetch(url, {
         method: "GET",
         redirect: "follow",
         signal: AbortSignal.timeout(12000),
-        headers: { "user-agent": "AfterCareLinkCheck/1.0" },
+        headers: {
+          "user-agent":
+            "Mozilla/5.0 (compatible; AfterCareLinkCheck/1.0; +https://aftercare.app)",
+          accept: "text/html,application/pdf,*/*",
+        },
       });
-      return { ok: getRes.ok || getRes.status < 500, status: getRes.status };
+      return { ok: getRes.ok, status: getRes.status };
     }
-    return { ok: res.ok || res.status < 500, status: res.status };
+    return { ok: res.ok, status: res.status };
   } catch (e) {
     clearTimeout(t);
-    return { ok: false, status: String(e.name || e.message) };
+    // Transient TLS / CDN errors: retry GET once before marking broken.
+    try {
+      const retry = await fetch(url, {
+        method: "GET",
+        redirect: "follow",
+        signal: AbortSignal.timeout(12000),
+        headers: {
+          "user-agent":
+            "Mozilla/5.0 (compatible; AfterCareLinkCheck/1.0; +https://aftercare.app)",
+          accept: "text/html,application/pdf,*/*",
+        },
+      });
+      return { ok: retry.ok, status: retry.status };
+    } catch (retryErr) {
+      return { ok: false, status: String(retryErr.name || retryErr.message || e.name) };
+    }
   }
 }
 
@@ -101,6 +125,7 @@ const md = `# Resource verification report
 
 - Official page or CDSS county ILP roster confirmed for \`verified: true\`.
 - Automated HEAD/GET link check (12s timeout). Failure ≠ remove — mark for human review.
+- Some official hosts block this environment (403) or drop TLS; those rows stay listed until a person re-checks the official page.
 - Phone lines are **not** live-tested.
 
 ## Verified listings
@@ -128,17 +153,14 @@ ${needsReview
 ${
   failedVerified.length === 0
     ? "_None this run._"
-    : failedVerified.map((r) => `- **${r.name}**: ${r.url} → ${r.status}`).join("\n")
+    : `${failedVerified.map((r) => `- **${r.name}**: ${r.url} → ${r.status}`).join("\n")}
+
+Automated failure is not proof the official page is gone. Re-check these URLs in a browser before removing a listing.`
 }
 
 ## Removed
 
-| Former name / ID | Reason |
-| --- | --- |
-| Foster Care Counts (\`foster-care-counts\`) | Official URL \`https://www.fostercarecounts.org\` redirects to an unrelated pharmacy site (domain no longer hosts the foster org). |
-| Pursue Possibility (\`pursue-possibility\`) | Official URL dead (DNS/TLS failure); no primary-source page found confirming a current foster/youth program under that name. |
-| California Foster Youth Tuition Waiver (\`california-foster-youth-tuition-waiver\`) | URL was only the generic CCCCO homepage with no matching statewide tuition-waiver page; replaced by verified CCC NextUp listing. |
-| THP-Plus / Extended Foster Care (AB 12) (generic \`cdss.ca.gov\` root) | Replaced by \`CDSS THP-Plus / Transitional Housing Programs\` pointing at the official transitional-housing programs page (AB 12 EFC remains as \`cdss-efc\`). |
+${existsSync(REMOVED) ? readFileSync(REMOVED, "utf8") : "_See docs/research/removed-listings.md._"}
 `;
 
 writeFileSync(REPORT, md);

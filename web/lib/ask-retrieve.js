@@ -28,28 +28,34 @@ function scoreHay(hay, tokens) {
 /**
  * Retrieve catalog + guide hits for a youth question.
  * @param {string} query
- * @param {{ limit?: number, preferVerified?: boolean, county?: string }} [opts]
+ * @param {{ limit?: number, preferVerified?: boolean, county?: string, situation?: string, age?: string }} [opts]
  * @returns {AskHit[]}
  */
 export function retrieveAskHits(query, opts = {}) {
   const limit = opts.limit ?? 5;
   const preferVerified = opts.preferVerified !== false;
   const tokens = expandQuery(query);
+  const countyNeedle = (opts.county || "").trim().toLowerCase();
+  const situationNeedle = (opts.situation || "").trim().toLowerCase();
   /** @type {AskHit[]} */
   const hits = [];
 
   for (const [id, r] of Object.entries(RESOURCES)) {
-    if (opts.county) {
-      const counties = r.counties || (r.county ? [r.county] : ["Statewide"]);
+    if (countyNeedle) {
+      const counties = (r.counties || (r.county ? [r.county] : ["Statewide"])).map((c) =>
+        String(c).toLowerCase()
+      );
       const ok =
-        counties.includes("Statewide") ||
-        counties.includes(opts.county) ||
-        r.county === opts.county;
+        counties.includes("statewide") ||
+        counties.some((c) => c.includes(countyNeedle) || countyNeedle.includes(c)) ||
+        String(r.county || "").toLowerCase().includes(countyNeedle);
       if (!ok) continue;
     }
     const hay = `${r.name} ${r.blurb} ${r.cat} ${(r.keywords || []).join(" ")}`;
     let score = scoreHay(hay, tokens);
     if (preferVerified && r.verified) score += 2;
+    if (situationNeedle && hay.toLowerCase().includes(situationNeedle)) score += 3;
+    if (opts.age && String(r.ages || "").includes(String(opts.age).slice(0, 2))) score += 1;
     // Require a real token hit before the verified bonus can surface noise.
     if (scoreHay(hay, tokens) <= 0) continue;
     if (score <= 0) continue;
@@ -87,15 +93,34 @@ export function retrieveAskHits(query, opts = {}) {
   return hits.slice(0, limit);
 }
 
+/** @type {{ label: string, value: string }[]} */
+const AGE_OPTIONS = [
+  { label: "14–17", value: "14-17" },
+  { label: "18–20", value: "18-20" },
+  { label: "21–26", value: "21-26" },
+];
+
+/** @type {{ label: string, value: string }[]} */
+const SITUATION_OPTIONS = [
+  { label: "Housing", value: "housing" },
+  { label: "Money", value: "money" },
+  { label: "School", value: "school" },
+  { label: "Health", value: "health" },
+  { label: "Court", value: "court" },
+];
+
 /**
  * Build a grounded scripted answer with citations — refuses to guess.
  * @param {string} query
  * @param {{ county?: string, age?: string, situation?: string }} [ctx]
  */
 export function buildCitedAskReply(query, ctx = {}) {
-  const hits = retrieveAskHits(query, { limit: 4, county: ctx.county }).filter(
-    (h) => h.score >= 4
-  );
+  const hits = retrieveAskHits(query, {
+    limit: 4,
+    county: ctx.county,
+    situation: ctx.situation,
+    age: ctx.age,
+  }).filter((h) => h.score >= 4);
   const verifiedHits = hits.filter((h) => h.kind === "guide" || h.verified);
   const usable = verifiedHits.length ? verifiedHits : hits.filter((h) => h.kind === "guide");
 
@@ -111,9 +136,9 @@ export function buildCitedAskReply(query, ctx = {}) {
       resources: ["211", "988"],
       citations: [],
       followups: [
-        "How old are you (14–17, 18–20, or 21–26)?",
-        "Which California county are you in?",
-        "Is this about housing, money, school, health, or court?",
+        { field: "age", prompt: "How old are you?", options: AGE_OPTIONS },
+        { field: "county", prompt: "Which California county are you in?", options: null },
+        { field: "situation", prompt: "What is this about?", options: SITUATION_OPTIONS },
       ],
       refuseGuess: true,
     };
@@ -142,9 +167,13 @@ export function buildCitedAskReply(query, ctx = {}) {
     resources: resourceIds.length ? resourceIds : ["211"],
     citations,
     followups: [
-      ctx.age ? "" : "How old are you?",
-      ctx.county ? "" : "Which county are you in?",
-      ctx.situation ? "" : "Is this about housing, school, health, money, or court?",
+      ctx.age ? null : { field: "age", prompt: "How old are you?", options: AGE_OPTIONS },
+      ctx.county
+        ? null
+        : { field: "county", prompt: "Which county are you in?", options: null },
+      ctx.situation
+        ? null
+        : { field: "situation", prompt: "What is this about?", options: SITUATION_OPTIONS },
     ].filter(Boolean),
     refuseGuess: false,
   };

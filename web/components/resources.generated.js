@@ -2,7 +2,7 @@
 // Sources: supabase/seed/resources.sample.csv + web/data/ca-ilp-contacts.json
 // Regenerate: cd web && node scripts/build-resources.mjs
 //
-// 139 resources (139 verified against official pages / CDSS roster).
+// 141 resources (141 verified against official pages / CDSS roster).
 // "Verified" = official page or CDSS roster confirmed — NOT a live phone test.
 
 export const GENERATED_RESOURCES = {
@@ -27,7 +27,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.211ca.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -55,7 +55,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://988lifeline.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -83,7 +83,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://calyouth.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -111,7 +111,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.1800runaway.org/",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -143,7 +143,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.thetrevorproject.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -171,7 +171,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.crisistextline.org/",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -206,7 +206,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://humantraffickinghotline.org/",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -238,7 +238,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://fosteryouthhelp.ca.gov/",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -271,7 +271,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://translifeline.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -299,7 +299,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.samhsa.gov/find-help/helplines/national-helpline",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -327,7 +327,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.thehotline.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -338,14 +338,17 @@ export const GENERATED_RESOURCES = {
     "name": "Covenant House California",
     "cat": "Housing",
     "catColor": "sky",
-    "blurb": "Emergency shelter and crisis services for youth experiencing homelessness in LA and Oakland.",
+    "blurb": "24/7 shelter and crisis help for youth ages 18-24 in Los Angeles, Anaheim, Oakland, Hayward, and Santa Clara. Call a local site any time.",
     "meta": "Call · Statewide",
-    "phone": "1-800-388-3888",
-    "url": "https://www.covenanthouse.org/california",
+    "phone": "323-461-3131",
+    "url": "https://covenanthousecalifornia.org/get-help",
     "address": null,
     "county": null,
     "counties": [
-      "Statewide"
+      "Los Angeles",
+      "Orange",
+      "Alameda",
+      "Santa Clara"
     ],
     "cost": "free",
     "open247": true,
@@ -354,13 +357,19 @@ export const GENERATED_RESOURCES = {
     ],
     "ages": "14-26",
     "situations": [],
-    "sourceUrl": "https://www.covenanthouse.org/california",
-    "verifiedDate": "2026-11-21",
+    "sourceUrl": "https://covenanthousecalifornia.org/get-help",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
-    "keywords": [],
-    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20Covenant%20House%20California"
+    "keywords": [
+      "shelter",
+      "homeless",
+      "covenant house",
+      "youth"
+    ],
+    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20Covenant%20House%20California",
+    "id": "covenant"
   },
   "ifoster-bank": {
     "name": "iFoster",
@@ -383,7 +392,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.ifoster.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -411,7 +420,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.ifoster.org/peers-paving-the-path/",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -439,7 +448,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://jbay.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -467,7 +476,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://therightwayfoundation.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -495,7 +504,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.jamesstorehouse.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -523,7 +532,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://orangewoodfoundation.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -551,7 +560,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.firststar.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -579,7 +588,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://calyouthconn.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -607,7 +616,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.childrennow.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -635,7 +644,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://allianceforchildrensrights.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -663,7 +672,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://publiccounsel.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -691,7 +700,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://lafla.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -719,7 +728,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://nfyi.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -747,7 +756,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://chafee.csac.ca.gov",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -775,7 +784,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.coveredca.com",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -803,7 +812,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.getcalfresh.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -831,7 +840,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.cdss.ca.gov/inforesources/calfresh",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -859,7 +868,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://firstplaceforyouth.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -887,7 +896,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://larkinstreetyouth.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -915,7 +924,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.safeplaceforyouth.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -943,7 +952,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://jovenesinc.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -971,7 +980,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.billwilsoncenter.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -999,7 +1008,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://beyondemancipation.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -1027,7 +1036,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://jitfosteryouth.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -1040,12 +1049,12 @@ export const GENERATED_RESOURCES = {
     "catColor": "sky",
     "blurb": "Support, camps, and guidance for current and former foster youth in San Diego County.",
     "meta": "Online · Statewide",
-    "phone": null,
+    "phone": "858-278-4400",
     "url": "https://promises2kids.org",
     "address": null,
-    "county": null,
+    "county": "San Diego",
     "counties": [
-      "Statewide"
+      "San Diego"
     ],
     "cost": "free",
     "open247": false,
@@ -1055,12 +1064,17 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://promises2kids.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
-    "keywords": [],
-    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20Promises2Kids"
+    "keywords": [
+      "san diego",
+      "foster",
+      "guardian scholars"
+    ],
+    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20Promises2Kids",
+    "id": "promises2kids"
   },
   "unity-care": {
     "name": "Unity Care",
@@ -1083,7 +1097,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.unitycare.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -1111,7 +1125,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.aspiranet.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -1139,7 +1153,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://fostercarealumni.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -1167,7 +1181,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.hud.gov/program_offices/public_indian_housing/programs/hcv/fyi",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -1195,7 +1209,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/transitional-housing-programs",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -1223,7 +1237,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://fosteryouthhelp.ca.gov",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -1251,7 +1265,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.childwelfare.gov/resources/states-territories-tribes/",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -1279,7 +1293,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.unitedfriends.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -1307,7 +1321,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://asenseofhome.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -1335,7 +1349,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.clccal.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -1363,7 +1377,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.sycamores.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -1391,7 +1405,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://hillsides.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -1419,7 +1433,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.olivecrest.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -1447,7 +1461,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://sdyouthservices.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -1475,7 +1489,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://monarchschools.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -1488,12 +1502,15 @@ export const GENERATED_RESOURCES = {
     "catColor": "sky",
     "blurb": "Foster care and transition support for youth, including LGBTQ+ youth, in Southern CA.",
     "meta": "Online · Statewide",
-    "phone": null,
+    "phone": "619-584-5777",
     "url": "https://waldenfamily.org",
     "address": null,
     "county": null,
     "counties": [
-      "Statewide"
+      "San Diego",
+      "Los Angeles",
+      "San Bernardino",
+      "Riverside"
     ],
     "cost": "free",
     "open247": false,
@@ -1503,12 +1520,17 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://waldenfamily.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
-    "keywords": [],
-    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20Walden%20Family%20Services"
+    "keywords": [
+      "thp",
+      "transitional housing",
+      "foster"
+    ],
+    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20Walden%20Family%20Services",
+    "id": "walden-family-services"
   },
   "wind-youth-services": {
     "name": "Wind Youth Services",
@@ -1516,12 +1538,12 @@ export const GENERATED_RESOURCES = {
     "catColor": "sky",
     "blurb": "Shelter and services for youth experiencing homelessness in Sacramento.",
     "meta": "Online · Statewide",
-    "phone": null,
+    "phone": "916-504-3313",
     "url": "https://www.windyouthservices.org",
     "address": null,
-    "county": null,
+    "county": "Sacramento",
     "counties": [
-      "Statewide"
+      "Sacramento"
     ],
     "cost": "free",
     "open247": false,
@@ -1531,12 +1553,17 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.windyouthservices.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
-    "keywords": [],
-    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20Wind%20Youth%20Services"
+    "keywords": [
+      "shelter",
+      "sacramento",
+      "homeless youth"
+    ],
+    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20Wind%20Youth%20Services",
+    "id": "wind-youth-services"
   },
   "sacramento-children-s-home": {
     "name": "Sacramento Children's Home",
@@ -1559,7 +1586,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.kidshome.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -1587,7 +1614,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://flyprogram.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -1615,7 +1642,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://baylegal.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -1643,7 +1670,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.disabilityrightsca.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -1671,7 +1698,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://healthconsumer.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -1699,7 +1726,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.dhcs.ca.gov/services/medi-cal",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -1727,7 +1754,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.yearup.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -1755,7 +1782,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.jobcorps.gov",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -1783,7 +1810,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.fosterclub.com",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -1811,7 +1838,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.fosterclub.com/whos-foster-care",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -1825,7 +1852,7 @@ export const GENERATED_RESOURCES = {
     "blurb": "U.S. Department of Education public-domain Foster Care Transition Toolkit (May 2016) covering planning, school, jobs, money, documents, housing, health, and transportation.",
     "meta": "Online · Statewide",
     "phone": null,
-    "url": "https://www.ed.gov/sites/ed/files/about/inits/ed/foster-care/youth-transition-toolkit.pdf",
+    "url": "https://www.ed.gov/sites/ed/files/2020/07/youth-transition-toolkit.pdf",
     "address": null,
     "county": null,
     "counties": [
@@ -1838,13 +1865,18 @@ export const GENERATED_RESOURCES = {
     ],
     "ages": "14-26",
     "situations": [],
-    "sourceUrl": "https://www.ed.gov/sites/ed/files/about/inits/ed/foster-care/youth-transition-toolkit.pdf",
-    "verifiedDate": "2026-11-21",
+    "sourceUrl": "https://www.ed.gov/sites/ed/files/2020/07/youth-transition-toolkit.pdf",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
-    "keywords": [],
-    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20ED%20Foster%20Care%20Transition%20Toolkit"
+    "keywords": [
+      "toolkit",
+      "transition",
+      "education"
+    ],
+    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20ED%20Foster%20Care%20Transition%20Toolkit",
+    "id": "ed-transition-toolkit"
   },
   "think-of-us": {
     "name": "Think of Us",
@@ -1867,7 +1899,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.thinkofus.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -1895,7 +1927,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.peace4kids.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -1908,12 +1940,12 @@ export const GENERATED_RESOURCES = {
     "catColor": "mint",
     "blurb": "Mental health, foster care, and family support in the Sacramento region.",
     "meta": "Online · Statewide",
-    "phone": null,
+    "phone": "916-344-0199",
     "url": "https://www.ssyaf.org",
     "address": null,
-    "county": null,
+    "county": "Sacramento",
     "counties": [
-      "Statewide"
+      "Sacramento"
     ],
     "cost": "free",
     "open247": false,
@@ -1923,12 +1955,17 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.ssyaf.org",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
-    "keywords": [],
-    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20Stanford%20Sierra%20Youth%20%26%20Families"
+    "keywords": [
+      "sacramento",
+      "foster",
+      "mental health"
+    ],
+    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20Stanford%20Sierra%20Youth%20%26%20Families",
+    "id": "stanford-sierra-youth-and-families"
   },
   "fresno-eoc-sanctuary": {
     "name": "Fresno EOC Sanctuary",
@@ -1951,7 +1988,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://fresnoeoc.org/sanctuary",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -1965,7 +2002,7 @@ export const GENERATED_RESOURCES = {
     "blurb": "California Community Colleges NextUp program — academic, financial, and basic-needs support for current and former foster youth at community colleges statewide.",
     "meta": "Online · Statewide",
     "phone": null,
-    "url": "https://icangotocollege.com/financial-aid/foster-youth-support",
+    "url": "https://nextup.cccco.edu/",
     "address": null,
     "county": null,
     "counties": [
@@ -1978,13 +2015,19 @@ export const GENERATED_RESOURCES = {
     ],
     "ages": "14-26",
     "situations": [],
-    "sourceUrl": "https://icangotocollege.com/financial-aid/foster-youth-support",
-    "verifiedDate": "2026-11-21",
+    "sourceUrl": "https://nextup.cccco.edu/",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
-    "keywords": [],
-    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20CCC%20NextUp%20(Chancellor's%20Office)"
+    "keywords": [
+      "nextup",
+      "cafyes",
+      "community college",
+      "foster youth"
+    ],
+    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20CCC%20NextUp%20(Chancellor's%20Office)",
+    "id": "ccc-nextup"
   },
   "uc-foster-youth": {
     "name": "UC Current and Former Foster Youth Programs",
@@ -2007,7 +2050,7 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://admission.universityofcalifornia.edu/campuses-majors/campus-programs-and-support-services/current-and-former-foster-youth.html",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -2023,9 +2066,9 @@ export const GENERATED_RESOURCES = {
     "phone": null,
     "url": "https://www.fullerton.edu/scholars/programs/guardian-scholars.html",
     "address": "Fullerton, CA",
-    "county": null,
+    "county": "Orange",
     "counties": [
-      "Statewide"
+      "Orange"
     ],
     "cost": "free",
     "open247": false,
@@ -2035,12 +2078,18 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.fullerton.edu/scholars/programs/guardian-scholars.html",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
-    "keywords": [],
-    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20CSUF%20Guardian%20Scholars"
+    "keywords": [
+      "guardian scholars",
+      "csuf",
+      "fullerton",
+      "cafyes"
+    ],
+    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20CSUF%20Guardian%20Scholars",
+    "id": "csuf-guardian-scholars"
   },
   "csulb-guardian-scholars": {
     "name": "CSULB Guardian Scholars",
@@ -2051,9 +2100,9 @@ export const GENERATED_RESOURCES = {
     "phone": null,
     "url": "https://www.csulb.edu/student-affairs/guardian-scholars",
     "address": "Long Beach, CA",
-    "county": null,
+    "county": "Los Angeles",
     "counties": [
-      "Statewide"
+      "Los Angeles"
     ],
     "cost": "free",
     "open247": false,
@@ -2063,12 +2112,17 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.csulb.edu/student-affairs/guardian-scholars",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
-    "keywords": [],
-    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20CSULB%20Guardian%20Scholars"
+    "keywords": [
+      "guardian scholars",
+      "csulb",
+      "long beach"
+    ],
+    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20CSULB%20Guardian%20Scholars",
+    "id": "csulb-guardian-scholars"
   },
   "sac-state-guardian-scholars": {
     "name": "Sacramento State Guardian Scholars",
@@ -2079,9 +2133,9 @@ export const GENERATED_RESOURCES = {
     "phone": null,
     "url": "https://www.csus.edu/student-affairs/centers-programs/guardian-scholars/",
     "address": "Sacramento, CA",
-    "county": null,
+    "county": "Sacramento",
     "counties": [
-      "Statewide"
+      "Sacramento"
     ],
     "cost": "free",
     "open247": false,
@@ -2091,12 +2145,16 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://www.csus.edu/student-affairs/centers-programs/guardian-scholars/",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
-    "keywords": [],
-    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20Sacramento%20State%20Guardian%20Scholars"
+    "keywords": [
+      "guardian scholars",
+      "sacramento state"
+    ],
+    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20Sacramento%20State%20Guardian%20Scholars",
+    "id": "sac-state-guardian-scholars"
   },
   "ucla-bruin-guardian-scholars": {
     "name": "UCLA Bruin Guardian Scholars",
@@ -2107,9 +2165,9 @@ export const GENERATED_RESOURCES = {
     "phone": null,
     "url": "https://guardianscholars.ucla.edu/",
     "address": "Los Angeles, CA",
-    "county": null,
+    "county": "Los Angeles",
     "counties": [
-      "Statewide"
+      "Los Angeles"
     ],
     "cost": "free",
     "open247": false,
@@ -2119,12 +2177,17 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://guardianscholars.ucla.edu/",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
-    "keywords": [],
-    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20UCLA%20Bruin%20Guardian%20Scholars"
+    "keywords": [
+      "guardian scholars",
+      "ucla",
+      "bruin"
+    ],
+    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20UCLA%20Bruin%20Guardian%20Scholars",
+    "id": "ucla-bruin-guardian-scholars"
   },
   "ucr-foster-youth": {
     "name": "UC Riverside Foster Youth Support Services",
@@ -2135,9 +2198,9 @@ export const GENERATED_RESOURCES = {
     "phone": null,
     "url": "https://fosteryouth.ucr.edu/",
     "address": "Riverside, CA",
-    "county": null,
+    "county": "Riverside",
     "counties": [
-      "Statewide"
+      "Riverside"
     ],
     "cost": "free",
     "open247": false,
@@ -2147,12 +2210,17 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://fosteryouth.ucr.edu/",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
-    "keywords": [],
-    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20UC%20Riverside%20Foster%20Youth%20Support%20Services"
+    "keywords": [
+      "guardian scholars",
+      "ucr",
+      "foster youth"
+    ],
+    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20UC%20Riverside%20Foster%20Youth%20Support%20Services",
+    "id": "ucr-foster-youth"
   },
   "berkeley-hope-scholars": {
     "name": "UC Berkeley Hope Scholars",
@@ -2163,9 +2231,9 @@ export const GENERATED_RESOURCES = {
     "phone": null,
     "url": "https://hope.berkeley.edu/",
     "address": "Berkeley, CA",
-    "county": null,
+    "county": "Alameda",
     "counties": [
-      "Statewide"
+      "Alameda"
     ],
     "cost": "free",
     "open247": false,
@@ -2175,12 +2243,17 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://hope.berkeley.edu/",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
-    "keywords": [],
-    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20UC%20Berkeley%20Hope%20Scholars"
+    "keywords": [
+      "hope scholars",
+      "berkeley",
+      "foster youth"
+    ],
+    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20UC%20Berkeley%20Hope%20Scholars",
+    "id": "berkeley-hope-scholars"
   },
   "ucsd-hope-scholars": {
     "name": "UC San Diego Hope Scholars",
@@ -2191,9 +2264,9 @@ export const GENERATED_RESOURCES = {
     "phone": null,
     "url": "https://oasis.ucsd.edu/programs/hope-scholars/index.html",
     "address": "San Diego, CA",
-    "county": null,
+    "county": "San Diego",
     "counties": [
-      "Statewide"
+      "San Diego"
     ],
     "cost": "free",
     "open247": false,
@@ -2203,12 +2276,17 @@ export const GENERATED_RESOURCES = {
     "ages": "14-26",
     "situations": [],
     "sourceUrl": "https://oasis.ucsd.edu/programs/hope-scholars/index.html",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
-    "keywords": [],
-    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20UC%20San%20Diego%20Hope%20Scholars"
+    "keywords": [
+      "hope scholars",
+      "ucsd",
+      "foster youth"
+    ],
+    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20UC%20San%20Diego%20Hope%20Scholars",
+    "id": "ucsd-hope-scholars"
   },
   "ilp-alameda": {
     "name": "Alameda County ILP (CDSS roster)",
@@ -2235,7 +2313,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -2273,7 +2351,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -2311,7 +2389,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -2349,7 +2427,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -2387,7 +2465,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -2425,7 +2503,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -2463,7 +2541,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -2501,7 +2579,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -2539,7 +2617,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -2577,7 +2655,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -2615,7 +2693,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -2653,7 +2731,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -2691,7 +2769,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -2729,7 +2807,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -2767,7 +2845,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -2805,7 +2883,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -2843,7 +2921,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -2881,7 +2959,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -2919,7 +2997,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -2957,7 +3035,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -2995,7 +3073,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -3033,7 +3111,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -3071,7 +3149,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -3109,7 +3187,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -3147,7 +3225,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -3185,7 +3263,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -3223,7 +3301,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -3261,7 +3339,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -3299,7 +3377,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -3337,7 +3415,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -3375,7 +3453,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -3413,7 +3491,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -3451,7 +3529,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -3489,7 +3567,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -3527,7 +3605,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -3565,7 +3643,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -3603,7 +3681,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -3641,7 +3719,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -3679,7 +3757,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -3717,7 +3795,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -3755,7 +3833,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -3793,7 +3871,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -3831,7 +3909,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -3869,7 +3947,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -3907,7 +3985,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -3945,7 +4023,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -3983,7 +4061,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -4021,7 +4099,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -4059,7 +4137,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -4097,7 +4175,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -4135,7 +4213,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -4173,7 +4251,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -4211,7 +4289,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -4249,7 +4327,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -4287,7 +4365,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -4325,7 +4403,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -4363,7 +4441,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -4401,7 +4479,7 @@ export const GENERATED_RESOURCES = {
       "aged-out"
     ],
     "sourceUrl": "https://cdss.ca.gov/inforesources/foster-care/county-contacts-for-efc-thp-and-ilp",
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -4427,7 +4505,7 @@ export const GENERATED_RESOURCES = {
     ],
     "ages": "14-26",
     "situations": [],
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -4463,7 +4541,7 @@ export const GENERATED_RESOURCES = {
     ],
     "ages": "14-26",
     "situations": [],
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -4497,7 +4575,7 @@ export const GENERATED_RESOURCES = {
     ],
     "ages": "14-26",
     "situations": [],
-    "verifiedDate": "2026-11-21",
+    "verifiedDate": "2026-12-19",
     "status": "verified",
     "tag": "Verified",
     "verified": true,
@@ -4517,6 +4595,77 @@ export const GENERATED_RESOURCES = {
       "trafficking",
       "text",
       "233733"
+    ]
+  },
+  "csac-foster-youth": {
+    "address": null,
+    "county": null,
+    "counties": [
+      "Statewide"
+    ],
+    "cost": "free",
+    "languages": [
+      "en",
+      "es"
+    ],
+    "ages": "14-26",
+    "situations": [],
+    "verifiedDate": "2026-12-19",
+    "status": "verified",
+    "tag": "Verified",
+    "verified": true,
+    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20CSAC%20Foster%20Youth%20Students",
+    "id": "csac-foster-youth",
+    "name": "CSAC Foster Youth Students",
+    "cat": "Education",
+    "catColor": "harbor",
+    "blurb": "Official California Student Aid Commission guide for current and former foster youth: FAFSA/CADAA, Chafee, Cal Grant Foster Youth Access Award, and campus liaisons.",
+    "meta": "Official · Statewide CA",
+    "phone": "1-888-224-7268",
+    "url": "https://www.csac.ca.gov/foster-youth",
+    "sourceUrl": "https://www.csac.ca.gov/foster-youth",
+    "open247": false,
+    "keywords": [
+      "csac",
+      "chafee",
+      "financial aid",
+      "foster youth",
+      "cal grant"
+    ]
+  },
+  "csu-foster-youth": {
+    "address": null,
+    "county": null,
+    "counties": [
+      "Statewide"
+    ],
+    "cost": "free",
+    "languages": [
+      "en",
+      "es"
+    ],
+    "ages": "14-26",
+    "situations": [],
+    "verifiedDate": "2026-12-19",
+    "status": "verified",
+    "tag": "Verified",
+    "verified": true,
+    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20CSU%20Resources%20for%20Foster%20Youth",
+    "id": "csu-foster-youth",
+    "name": "CSU Resources for Foster Youth",
+    "cat": "Education",
+    "catColor": "harbor",
+    "blurb": "Official California State University overview: every CSU campus offers foster youth support (Guardian Scholars and related programs), including priority registration, advising, and basic needs.",
+    "meta": "Official · Statewide CA",
+    "phone": "562-951-4000",
+    "url": "https://www.calstate.edu/attend/student-services/foster-youth",
+    "sourceUrl": "https://www.calstate.edu/attend/student-services/foster-youth",
+    "open247": false,
+    "keywords": [
+      "csu",
+      "guardian scholars",
+      "campus",
+      "foster youth"
     ]
   }
 };

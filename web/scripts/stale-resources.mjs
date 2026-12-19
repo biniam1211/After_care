@@ -28,18 +28,28 @@ async function checkUrl(url) {
       method: "HEAD",
       redirect: "follow",
       signal: AbortSignal.timeout(12000),
-      headers: { "user-agent": "AfterCareStaleCheck/1.0" },
+      headers: {
+        "user-agent":
+          "Mozilla/5.0 (compatible; AfterCareStaleCheck/1.0; +https://aftercare.app)",
+        accept: "text/html,application/pdf,*/*",
+      },
     });
-    if (res.status === 405 || res.status === 403) {
+    // HEAD is often blocked (403/405) even when GET works — retry GET, then
+    // treat only 2xx as healthy. 404/410/persistent 403 are broken.
+    if (!res.ok) {
       const getRes = await fetch(url, {
         method: "GET",
         redirect: "follow",
         signal: AbortSignal.timeout(12000),
-        headers: { "user-agent": "AfterCareStaleCheck/1.0" },
+        headers: {
+          "user-agent":
+            "Mozilla/5.0 (compatible; AfterCareStaleCheck/1.0; +https://aftercare.app)",
+          accept: "text/html,application/pdf,*/*",
+        },
       });
-      return { ok: getRes.ok || getRes.status < 500, status: getRes.status };
+      return { ok: getRes.ok, status: getRes.status };
     }
-    return { ok: res.ok || res.status < 500, status: res.status };
+    return { ok: res.ok, status: res.status };
   } catch (e) {
     return { ok: false, status: String(e.name || e.message) };
   }
