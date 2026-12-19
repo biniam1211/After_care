@@ -32,10 +32,17 @@ describe("detectCrisis", () => {
 });
 
 describe("NATIONAL_CRISIS", () => {
-  it("always includes 988, Covenant House, Trevor Project phones", () => {
-    const phones = NATIONAL_CRISIS.map((r) => r.phone);
+  it("always includes 988, Covenant House California site lines, Trevor Project phones", () => {
+    const phones = NATIONAL_CRISIS.flatMap((r) => [
+      r.phone,
+      ...(r.sites || []).map((site) => site.phone),
+    ]);
     expect(phones).toContain("988");
-    expect(phones).toContain("1-800-388-3888");
+    expect(phones).toContain("323-461-3131");
+    expect(phones).toContain("562-379-4110");
+    expect(phones).toContain("510-379-1010");
+    expect(phones).toContain("510-295-4030");
+    expect(phones).toContain("408-703-9503");
     expect(phones).toContain("1-866-488-7386");
     expect(EMERGENCY_911.phone).toBe("911");
   });

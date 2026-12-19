@@ -8,7 +8,7 @@ unchanged.
 
 ### 1. Crisis safety
 
-- **Panic Button** always renders a hardcoded national strip: **988**, **Covenant House** (`1-800-388-3888`), **The Trevor Project** (`1-866-488-7386`), and **911** — independent of `RESOURCES`, Sanity, DB, or network (`lib/crisis.js`, `components/panic.jsx`).
+- **Panic Button** always renders a hardcoded national strip: **988**, **Covenant House California** 24/7 site lines (official get-help numbers), **The Trevor Project** (`1-866-488-7386`), and **911** — independent of `RESOURCES`, Sanity, DB, or network (`lib/crisis.js`, `components/panic.jsx`).
 - **Server-side crisis detection** on `/api/chat` (ported from dormant `api/`) forces `panic: true`, injects crisis resource ids, and prepends national hotline copy even when the model under-reports crisis.
 - **Client scripted fallback** runs the same detector when Claude is unset/down, including a dedicated `CHAT_REPLIES.crisis` path for self-harm phrasing (no more silent fall-through to “default”).
 - **Resource lock** remains: JSON-schema enum + server re-validation; unknown ids are stripped. Clinical/legal advice banned in the system prompt; inventing hotlines forbidden.

@@ -7,6 +7,7 @@ import { Icon, Screen, TONE, Button, Card, Badge, IconTile } from "@/components/
 import { RESOURCES, RESOURCE_CATEGORIES } from "@/components/data";
 import { sendCaseworker } from "@/components/notify";
 import { VerificationBadge, VERIFIED_MEANING } from "@/components/site-chrome";
+import { contactHref } from "@/lib/contact-href";
 
 const CAT_ICONS = {
   Crisis: "shield",
@@ -149,12 +150,60 @@ export function ResourceDetail({ id, onBack, profile, resources = RESOURCES }) {
         )}
 
         <Card style={{ padding: 4 }}>
-          <Row icon="pin" tone={r.catColor} label="Where" value={r.meta} />
-          {r.phone && <Row icon="phone" tone={r.catColor} label="Call" value={r.phone} last />}
+          <Row icon="pin" tone={r.catColor} label="Where" value={r.meta} last={!r.phone && !(r.sites && r.sites.length)} />
+          {r.phone && (
+            <Row
+              icon="phone"
+              tone={r.catColor}
+              label={contactHref(r)?.kind === "sms" ? "Text" : "Call"}
+              value={r.phone}
+              last={!(r.sites && r.sites.length)}
+            />
+          )}
+          {Array.isArray(r.sites)
+            ? r.sites.map((site, i) => (
+                <Row
+                  key={site.phone}
+                  icon="phone"
+                  tone={r.catColor}
+                  label={site.city}
+                  value={site.phone}
+                  last={i === r.sites.length - 1}
+                />
+              ))
+            : null}
         </Card>
 
         <div style={{ marginTop: 20, display: "flex", flexDirection: "column", gap: 11 }}>
-          {r.phone && <a href={`tel:${r.phone.replace(/[^\d+]/g, "")}`} style={{ textDecoration: "none" }}><Button full variant="primary" icon="phone">Call {r.phone}</Button></a>}
+          {r.phone && (() => {
+            const c = contactHref(r);
+            if (!c) return null;
+            return (
+              <a href={c.href} style={{ textDecoration: "none" }}>
+                <Button full variant="primary" icon="phone">
+                  {c.label}
+                </Button>
+              </a>
+            );
+          })()}
+          {!r.phone && Array.isArray(r.sites)
+            ? r.sites.map((site) => {
+                const c = contactHref({ phone: site.phone });
+                if (!c) return null;
+                return (
+                  <a key={site.phone} href={c.href} style={{ textDecoration: "none" }}>
+                    <Button full variant="primary" icon="phone">
+                      Call {site.city}
+                    </Button>
+                  </a>
+                );
+              })
+            : null}
+          {r.url ? (
+            <a href={r.url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>
+              <Button full variant="ghost" icon="arrowR">Official website</Button>
+            </a>
+          ) : null}
           <Button full variant="ghost" icon="pin">Get directions</Button>
         </div>
 

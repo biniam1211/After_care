@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { OrgNav, OrgFooter, CrisisStrip } from "@/components/site-chrome";
 import { Contact } from "@/components/legal-page";
+import "../marketing.css";
 
 export const metadata = {
   title: "Contact",
@@ -79,8 +80,10 @@ export default function ContactPage() {
           <p className="mk-lead">
             We are not a crisis line and we do not monitor messages around
             the clock. If you are in danger, call or text 988. If you have
-            nowhere to sleep tonight, Covenant House California is
-            1-800-388-3888. If someone is being hurt, call 911.
+            nowhere to sleep tonight, call a Covenant House California
+            24/7 site: Los Angeles 323-461-3131, Anaheim 562-379-4110,
+            Oakland 510-379-1010, Hayward 510-295-4030, or Santa Clara
+            408-703-9503. If someone is being hurt, call 911.
           </p>
         </div>
       </section>
