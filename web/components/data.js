@@ -129,7 +129,7 @@ export const CHAT_REPLIES = {
   },
   housing: {
     answer:
-      "If you need a bed tonight, safety comes first — Panic Button, 211, or Covenant House at 1-800-388-3888. For the next roof, ask your worker/ILP about transitional housing and put housing on your TILP. Never sign a lease you don't understand.",
+      "If you need a bed tonight, safety comes first — Panic Button, 211, or a Covenant House California 24/7 site (official numbers on covenanthousecalifornia.org/get-help). For the next roof, ask your worker/ILP about transitional housing and put housing on your TILP. Never sign a lease you don't understand.",
     steps: [
       "If you're unsafe or unsheltered tonight, use the Panic Button or call Covenant House / 211 now.",
       "Tell your social worker, attorney, or ILP — ask about THP / transitional options where you live.",
@@ -145,7 +145,7 @@ export const CHAT_REPLIES = {
       "Okay — first, breathe. You are not in trouble and you're not alone tonight. If this is happening right now, the fastest help is one tap away with the Panic Button below. Let's make sure you're safe first, then sort the rest.",
     steps: [
       "If you feel unsafe, tap the red Panic Button — I'll pull up a shelter near you in seconds.",
-      "You have a right to emergency housing. Covenant House (1-800-388-3888) takes youth 24/7, no questions.",
+      "You have a right to emergency housing. Covenant House California sites take youth 18–24, 24/7. Call the nearest official number, or dial 211.",
       "Text your caseworker now — I can draft the message for you so you don't have to find the words.",
     ],
     resources: ["covenant", "988", "trevor"],
@@ -231,8 +231,11 @@ export const CHAT_REPLIES = {
 const CURATED_RESOURCES = {
   covenant: {
     name: "Covenant House California", cat: "Housing", catColor: "sky",
-    blurb: "24/7 emergency shelter & crisis care for youth 18–24. Walk in any time.",
-    meta: "Open now · 1.2 mi · Hollywood", phone: "323-461-3131", tag: "Open 24/7",
+    blurb:
+      "24/7 emergency shelter for youth 18–24. Call the nearest official site: Los Angeles 323-461-3131 · Anaheim 562-379-4110 · Oakland 510-379-1010 · Hayward 510-295-4030 · Santa Clara 408-703-9503.",
+    meta: "Open 24/7 · official CA site numbers", phone: null, tag: "Open 24/7",
+    url: "https://covenanthousecalifornia.org/get-help",
+    ages: "18-24",
   },
   "211": {
     name: "211 California", cat: "Crisis", catColor: "panic",
@@ -663,7 +666,7 @@ export const QUESTS = [
     steps: [
       {
         title: "If you need a bed tonight",
-        what: "Use the Panic Button, call 211, or Covenant House at 1-800-388-3888. Safety first — paperwork can wait.",
+        what: "Use the Panic Button, call 211, or a Covenant House California 24/7 site. Safety first — paperwork can wait.",
         why: "You have a right to emergency help. You are not in trouble for asking.",
         action: "Save Covenant House, 211, and 988 in your phone — call now if you need a bed tonight.",
         check: "Crisis numbers saved (and called if you needed them)?",

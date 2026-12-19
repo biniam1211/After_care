@@ -27,8 +27,12 @@ export function CitedAskDemo() {
     if (detectCrisis(message)) {
       setReply({
         answer:
-          "If you’re in danger or thinking about suicide, call or text 988 now. For nowhere to sleep tonight, call Covenant House at 1-800-388-3888 or dial 211. I’m not guessing — go to real crisis help first.",
-        steps: ["Call or text 988", "Call Covenant House 1-800-388-3888 if you need a bed", "Dial 211 for local routing"],
+          "If you’re in danger or thinking about suicide, call or text 988 now. For nowhere to sleep tonight in California, call a Covenant House California 24/7 site: Los Angeles 323-461-3131, Anaheim 562-379-4110, Oakland 510-379-1010, Hayward 510-295-4030, or Santa Clara 408-703-9503. Or dial 211. I’m not guessing — go to real crisis help first.",
+        steps: [
+          "Call or text 988",
+          "Call the nearest Covenant House California 24/7 site if you need a bed",
+          "Dial 211 for local routing",
+        ],
         resources: ["988", "covenant", "211"],
         citations: [],
         followups: [],

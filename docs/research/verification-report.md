@@ -1,9 +1,9 @@
 # Resource verification report
 
 **Generated:** 2026-12-19  
-**Catalog size:** 141  
-**Verified flag:** 141  
-**Link check OK (verified with URL):** 137  
+**Catalog size:** 146  
+**Verified flag:** 146  
+**Link check OK (verified with URL):** 142  
 **Verified but link failed:** 4  
 **Needs review (unverified):** 0
 
@@ -11,6 +11,7 @@
 
 - Official page or CDSS county ILP roster confirmed for `verified: true`.
 - Automated HEAD/GET link check (12s timeout). Failure ≠ remove — mark for human review.
+- Some official hosts block this environment (403) or drop TLS; those rows stay listed until a person re-checks the official page.
 - Phone lines are **not** live-tested.
 
 ## Verified listings
@@ -29,7 +30,12 @@
 | Trans Lifeline | 1-877-565-8860 | https://translifeline.org | OK | 2026-12-19 |
 | SAMHSA National Helpline | 1-800-662-4357 | https://www.samhsa.gov/find-help/helplines/national-helpline | OK | 2026-12-19 |
 | National Domestic Violence Hotline | 1-800-799-7233 | https://www.thehotline.org | OK | 2026-12-19 |
-| Covenant House California | 323-461-3131 | https://covenanthousecalifornia.org/get-help | OK | 2026-12-19 |
+| Covenant House California | — | https://covenanthousecalifornia.org/get-help | OK | 2026-12-19 |
+| Covenant House California — Los Angeles (Los Angeles) | 323-461-3131 | https://covenanthousecalifornia.org/get-help | OK | 2026-12-19 |
+| Covenant House California — Anaheim (Orange) | 562-379-4110 | https://covenanthousecalifornia.org/get-help | OK | 2026-12-19 |
+| Covenant House California — Oakland (Alameda) | 510-379-1010 | https://covenanthousecalifornia.org/get-help | OK | 2026-12-19 |
+| Covenant House California — Hayward (Alameda) | 510-295-4030 | https://covenanthousecalifornia.org/get-help | OK | 2026-12-19 |
+| Covenant House California — Santa Clara (Santa Clara) | 408-703-9503 | https://covenanthousecalifornia.org/get-help | OK | 2026-12-19 |
 | iFoster | — | https://www.ifoster.org | OK | 2026-12-19 |
 | iFoster — Peers Paving the Path | 530-550-8001 | https://www.ifoster.org/peers-paving-the-path/ | OK | 2026-12-19 |
 | John Burton Advocates for Youth | — | https://jbay.org | OK | 2026-12-19 |
@@ -172,7 +178,11 @@
 - **ED Foster Care Transition Toolkit**: https://www.ed.gov/sites/ed/files/2020/07/youth-transition-toolkit.pdf → 403
 - **CCC NextUp (Chancellor's Office)**: https://nextup.cccco.edu/ → TypeError
 
+Automated failure is not proof the official page is gone. Re-check these URLs in a browser before removing a listing.
+
 Independent fetch on 2026-12-19 confirmed those four official pages still describe the listed programs. The automated checker is blocked or dropped by those hosts from this environment.
+
+Covenant House California listings use the official 24/7 site numbers published on https://covenanthousecalifornia.org/get-help. The overview listing has no single statewide phone; city listings keep the matching local number.
 
 ## Removed
 

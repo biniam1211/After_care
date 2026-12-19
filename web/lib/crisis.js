@@ -6,13 +6,14 @@
 // Ported from api/src/lib/crisis.ts + crisisDetect.ts so the live
 // web product has the same safety net as the dormant Express API.
 // ───────────────────────────────────────────────────────────
+import { COVENANT_CA_GET_HELP, COVENANT_CA_SITES, covenantCaPhoneList } from "./covenant-california";
 
 /**
  * Hardcoded national crisis lines. Phone numbers live here — not only
  * in RESOURCES — so a missing catalog id, Sanity override, or failed
  * fetch can never blank out the Panic Button.
  *
- * @type {ReadonlyArray<{ id: string, name: string, phone: string, sms?: string, url?: string, note: string }>}
+ * @type {ReadonlyArray<{ id: string, name: string, phone?: string, sms?: string, url?: string, note: string, sites?: ReadonlyArray<{ city: string, phone: string }> }>}
  */
 export const NATIONAL_CRISIS = Object.freeze([
   {
@@ -25,10 +26,10 @@ export const NATIONAL_CRISIS = Object.freeze([
   },
   {
     id: "covenant",
-    name: "Covenant House (youth homelessness)",
-    phone: "1-800-388-3888",
-    url: "https://www.covenanthouse.org",
-    note: "Nationwide crisis line and shelters for youth with nowhere to sleep.",
+    name: "Covenant House California",
+    url: COVENANT_CA_GET_HELP,
+    sites: COVENANT_CA_SITES.map((s) => ({ city: s.city, phone: s.phone })),
+    note: `Official 24/7 California site lines: ${covenantCaPhoneList()}. Outside those cities, dial 211.`,
   },
   {
     id: "trevor",
@@ -84,7 +85,7 @@ const CRISIS_PATTERNS = [
 export const CRISIS_PREFIX = [
   "It sounds like this might be an emergency. You're not alone and help is free, right now:",
   "• 988 — Suicide & Crisis Lifeline (call or text, 24/7)",
-  "• Covenant House — 1-800-388-3888 (youth shelter, 24/7)",
+  `• Covenant House California — call a 24/7 site: ${covenantCaPhoneList()} (or dial 211)`,
   "• The Trevor Project — 1-866-488-7386 (LGBTQ+ youth, 24/7)",
   "• If you are in immediate danger, call 911.",
   "• Tap the red Panic button for a step-by-step plan.",

@@ -2,7 +2,7 @@
 // Sources: supabase/seed/resources.sample.csv + web/data/ca-ilp-contacts.json
 // Regenerate: cd web && node scripts/build-resources.mjs
 //
-// 141 resources (141 verified against official pages / CDSS roster).
+// 146 resources (146 verified against official pages / CDSS roster).
 // "Verified" = official page or CDSS roster confirmed — NOT a live phone test.
 
 export const GENERATED_RESOURCES = {
@@ -338,9 +338,9 @@ export const GENERATED_RESOURCES = {
     "name": "Covenant House California",
     "cat": "Housing",
     "catColor": "sky",
-    "blurb": "24/7 shelter and crisis help for youth ages 18-24 in Los Angeles, Anaheim, Oakland, Hayward, and Santa Clara. Call a local site any time.",
-    "meta": "Call · Statewide",
-    "phone": "323-461-3131",
+    "blurb": "24/7 shelter and crisis help for youth ages 18-24. Call the nearest official site: Los Angeles 323-461-3131 · Anaheim 562-379-4110 · Oakland 510-379-1010 · Hayward 510-295-4030 · Santa Clara 408-703-9503.",
+    "meta": "Online · Statewide",
+    "phone": null,
     "url": "https://covenanthousecalifornia.org/get-help",
     "address": null,
     "county": null,
@@ -355,7 +355,7 @@ export const GENERATED_RESOURCES = {
     "languages": [
       "en"
     ],
-    "ages": "14-26",
+    "ages": "18-24",
     "situations": [],
     "sourceUrl": "https://covenanthousecalifornia.org/get-help",
     "verifiedDate": "2026-12-19",
@@ -4666,6 +4666,164 @@ export const GENERATED_RESOURCES = {
       "guardian scholars",
       "campus",
       "foster youth"
+    ]
+  },
+  "covenant-los-angeles": {
+    "address": null,
+    "county": "Los Angeles",
+    "counties": [
+      "Los Angeles"
+    ],
+    "cost": "free",
+    "languages": [
+      "en",
+      "es"
+    ],
+    "ages": "18-24",
+    "situations": [],
+    "verifiedDate": "2026-12-19",
+    "status": "verified",
+    "tag": "Verified",
+    "verified": true,
+    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20Covenant%20House%20California%20%E2%80%94%20Los%20Angeles",
+    "id": "covenant-los-angeles",
+    "name": "Covenant House California — Los Angeles",
+    "phone": "323-461-3131",
+    "blurb": "24/7 Los Angeles site for youth ages 18-24. Official get-help page lists this number for the Hollywood shelter.",
+    "url": "https://covenanthousecalifornia.org/get-help",
+    "sourceUrl": "https://covenanthousecalifornia.org/get-help",
+    "keywords": [
+      "shelter",
+      "homeless",
+      "covenant house",
+      "los angeles"
+    ]
+  },
+  "covenant-anaheim": {
+    "address": null,
+    "county": "Orange",
+    "counties": [
+      "Orange"
+    ],
+    "cost": "free",
+    "languages": [
+      "en",
+      "es"
+    ],
+    "ages": "18-24",
+    "situations": [],
+    "verifiedDate": "2026-12-19",
+    "status": "verified",
+    "tag": "Verified",
+    "verified": true,
+    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20Covenant%20House%20California%20%E2%80%94%20Anaheim",
+    "id": "covenant-anaheim",
+    "name": "Covenant House California — Anaheim",
+    "phone": "562-379-4110",
+    "blurb": "24/7 Anaheim site for youth ages 18-24. Official get-help page lists this number for Orange County.",
+    "url": "https://covenanthousecalifornia.org/get-help",
+    "sourceUrl": "https://covenanthousecalifornia.org/get-help",
+    "keywords": [
+      "shelter",
+      "homeless",
+      "covenant house",
+      "anaheim",
+      "orange"
+    ]
+  },
+  "covenant-oakland": {
+    "address": null,
+    "county": "Alameda",
+    "counties": [
+      "Alameda"
+    ],
+    "cost": "free",
+    "languages": [
+      "en",
+      "es"
+    ],
+    "ages": "18-24",
+    "situations": [],
+    "verifiedDate": "2026-12-19",
+    "status": "verified",
+    "tag": "Verified",
+    "verified": true,
+    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20Covenant%20House%20California%20%E2%80%94%20Oakland",
+    "id": "covenant-oakland",
+    "name": "Covenant House California — Oakland",
+    "phone": "510-379-1010",
+    "blurb": "24/7 Oakland site for youth ages 18-24. Official get-help page lists this number for the Bay Area shelter.",
+    "url": "https://covenanthousecalifornia.org/get-help",
+    "sourceUrl": "https://covenanthousecalifornia.org/get-help",
+    "keywords": [
+      "shelter",
+      "homeless",
+      "covenant house",
+      "oakland",
+      "alameda"
+    ]
+  },
+  "covenant-hayward": {
+    "address": null,
+    "county": "Alameda",
+    "counties": [
+      "Alameda"
+    ],
+    "cost": "free",
+    "languages": [
+      "en",
+      "es"
+    ],
+    "ages": "18-24",
+    "situations": [],
+    "verifiedDate": "2026-12-19",
+    "status": "verified",
+    "tag": "Verified",
+    "verified": true,
+    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20Covenant%20House%20California%20%E2%80%94%20Hayward",
+    "id": "covenant-hayward",
+    "name": "Covenant House California — Hayward",
+    "phone": "510-295-4030",
+    "blurb": "24/7 Hayward site for youth ages 18-24. Official get-help page lists this number for the Hayward shelter.",
+    "url": "https://covenanthousecalifornia.org/get-help",
+    "sourceUrl": "https://covenanthousecalifornia.org/get-help",
+    "keywords": [
+      "shelter",
+      "homeless",
+      "covenant house",
+      "hayward",
+      "alameda"
+    ]
+  },
+  "covenant-santa-clara": {
+    "address": null,
+    "county": "Santa Clara",
+    "counties": [
+      "Santa Clara"
+    ],
+    "cost": "free",
+    "languages": [
+      "en",
+      "es"
+    ],
+    "ages": "18-24",
+    "situations": [],
+    "verifiedDate": "2026-12-19",
+    "status": "verified",
+    "tag": "Verified",
+    "verified": true,
+    "reportMailto": "mailto:hello@aftercare.app?subject=Outdated%20listing%3A%20Covenant%20House%20California%20%E2%80%94%20Santa%20Clara",
+    "id": "covenant-santa-clara",
+    "name": "Covenant House California — Santa Clara",
+    "phone": "408-703-9503",
+    "blurb": "24/7 Santa Clara site for youth ages 18-24. Official get-help page lists this number for Santa Clara County.",
+    "url": "https://covenanthousecalifornia.org/get-help",
+    "sourceUrl": "https://covenanthousecalifornia.org/get-help",
+    "keywords": [
+      "shelter",
+      "homeless",
+      "covenant house",
+      "santa clara"
     ]
   }
 };

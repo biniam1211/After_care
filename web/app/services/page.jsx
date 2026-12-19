@@ -37,7 +37,7 @@ const FAQS = [
   },
   {
     q: "What should I do if I am homeless or facing eviction tonight?",
-    a: "Do not wait. Tap the red 'SOS Emergency' button or call 211 / Covenant House California at 1-800-388-3888 (free, open 24/7). Emergency shelter help is available — call now. If you are under 21 in extended foster care (AB 12), your caseworker or county ILP may be able to arrange immediate crisis placement.",
+    a: "Do not wait. Tap the red 'SOS Emergency' button or call 211 / the nearest Covenant House California 24/7 site (Los Angeles 323-461-3131, Anaheim 562-379-4110, Oakland 510-379-1010, Hayward 510-295-4030, Santa Clara 408-703-9503). Emergency shelter help is available — call now. If you are under 21 in extended foster care (AB 12), your caseworker or county ILP may be able to arrange immediate crisis placement.",
   },
   {
     q: "Is AfterCare and this directory free to use?",
@@ -807,7 +807,7 @@ export default function ServicesPage() {
       {/* ── Crisis Emergency Strip ── */}
       <div className="sv-crisis-strip">
         <div className="sv-container">
-          <b>In crisis right now?</b> Call or text <b>988</b> (Suicide &amp; Crisis Lifeline, 24/7). For immediate emergency youth shelter in California, call Covenant House at <b>1-800-388-3888</b>. If in physical danger, call <b>911</b>.
+          <b>In crisis right now?</b> Call or text <b>988</b> (Suicide &amp; Crisis Lifeline, 24/7). For immediate emergency youth shelter in California, call a Covenant House California 24/7 site (Los Angeles 323-461-3131, Anaheim 562-379-4110, Oakland 510-379-1010, Hayward 510-295-4030, Santa Clara 408-703-9503) or dial <b>211</b>. If in physical danger, call <b>911</b>.
         </div>
       </div>
 
@@ -870,7 +870,7 @@ export default function ServicesPage() {
               <h4>Emergency</h4>
               <ul>
                 <li><a href="tel:988">988 Crisis Lifeline</a></li>
-                <li><a href="tel:1-800-388-3888">Covenant House CA</a></li>
+                <li><a href="https://covenanthousecalifornia.org/get-help" rel="noopener noreferrer" target="_blank">Covenant House California 24/7 sites</a></li>
                 <li><a href="tel:1-866-488-7386">The Trevor Project</a></li>
                 <li><a href="tel:211">211 Resource Line</a></li>
               </ul>

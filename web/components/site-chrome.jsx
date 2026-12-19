@@ -73,7 +73,9 @@ function CrisisBannerLinks() {
       {es ? "¿Crisis? " : "Crisis? "}
       <a href="tel:988">988</a>
       {" · "}
-      <a href="tel:18003883888">Covenant House</a>
+      <a href="https://covenanthousecalifornia.org/get-help" rel="noopener noreferrer" target="_blank">
+        Covenant House
+      </a>
       {" · "}
       <a href="tel:18664887386">Trevor</a>
       {" · "}
@@ -98,8 +100,13 @@ export function CrisisStrip() {
         {es ? (
           <>
             <b>¿Peligro ahora?</b> Llama o envía mensaje al <a href="tel:988">988</a>{" "}
-            (Suicide &amp; Crisis Lifeline). ¿Sin dónde dormir? Covenant House{" "}
-            <a href="tel:18003883888">1-800-388-3888</a>. Jóvenes LGBTQ+: Trevor
+            (Suicide &amp; Crisis Lifeline). ¿Sin dónde dormir en California?{" "}
+            Covenant House California 24/7: Los Ángeles{" "}
+            <a href="tel:13234613131">323-461-3131</a>, Anaheim{" "}
+            <a href="tel:15623794110">562-379-4110</a>, Oakland{" "}
+            <a href="tel:15103791010">510-379-1010</a>, Hayward{" "}
+            <a href="tel:15102954030">510-295-4030</a>, Santa Clara{" "}
+            <a href="tel:14087039503">408-703-9503</a>. Jóvenes LGBTQ+: Trevor
             Project <a href="tel:18664887386">1-866-488-7386</a>. Crisis Text:{" "}
             escribe HOME al <a href="sms:741741">741741</a>. Si te fugaste: National
             Runaway Safeline <a href="tel:18007862929">1-800-RUNAWAY</a>. Trata:
@@ -111,8 +118,13 @@ export function CrisisStrip() {
         ) : (
           <>
             <b>In danger right now?</b> Call or text <a href="tel:988">988</a>{" "}
-            (Suicide &amp; Crisis Lifeline). Nowhere to sleep? Covenant House{" "}
-            <a href="tel:18003883888">1-800-388-3888</a>. LGBTQ+ youth: Trevor
+            (Suicide &amp; Crisis Lifeline). Nowhere to sleep in California?{" "}
+            Covenant House California 24/7: Los Angeles{" "}
+            <a href="tel:13234613131">323-461-3131</a>, Anaheim{" "}
+            <a href="tel:15623794110">562-379-4110</a>, Oakland{" "}
+            <a href="tel:15103791010">510-379-1010</a>, Hayward{" "}
+            <a href="tel:15102954030">510-295-4030</a>, Santa Clara{" "}
+            <a href="tel:14087039503">408-703-9503</a>. LGBTQ+ youth: Trevor
             Project <a href="tel:18664887386">1-866-488-7386</a>. Crisis Text Line:{" "}
             text HOME to <a href="sms:741741">741741</a>. Runaway / leaving: National
             Runaway Safeline <a href="tel:18007862929">1-800-RUNAWAY</a>. Trafficking:

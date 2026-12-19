@@ -29,9 +29,9 @@ export const DICT = {
     "hero.zip": "ZIP stays in your browser",
     "search.empty": "Nothing matched. Try crisis lines, the directory, or dial 211.",
     "crisis.banner":
-      "Crisis? 988 · Covenant House · Trevor · Crisis Text 741741 · 1-800-RUNAWAY · Trafficking hotline · 211",
+      "Crisis? 988 · Covenant House California 24/7 sites · Trevor · Crisis Text 741741 · 1-800-RUNAWAY · Trafficking hotline · 211",
     "crisis.strip":
-      "In danger right now? Call or text 988 (Suicide & Crisis Lifeline). Nowhere to sleep? Covenant House 1-800-388-3888. LGBTQ+ youth: Trevor Project 1-866-488-7386. Crisis Text Line: text HOME to 741741. Runaway / leaving: National Runaway Safeline 1-800-RUNAWAY. Trafficking: National Human Trafficking Hotline 1-888-373-7888. Local help: 211. If someone is being hurt, call 911.",
+      "In danger right now? Call or text 988 (Suicide & Crisis Lifeline). Nowhere to sleep in California? Call a Covenant House California 24/7 site: Los Angeles 323-461-3131, Anaheim 562-379-4110, Oakland 510-379-1010, Hayward 510-295-4030, Santa Clara 408-703-9503. LGBTQ+ youth: Trevor Project 1-866-488-7386. Crisis Text Line: text HOME to 741741. Runaway / leaving: National Runaway Safeline 1-800-RUNAWAY. Trafficking: National Human Trafficking Hotline 1-888-373-7888. Local help: 211. If someone is being hurt, call 911.",
     "quickExit": "Quick exit",
     "dir.title": "Real help. Near you.",
     "dir.deck":
@@ -89,14 +89,14 @@ export const DICT = {
     "hero.deck":
       "Escribe lo que necesitas. Llega a un teléfono real o a un enlace oficial en dos toques. Hecho por un exjoven de crianza — con fuentes que puedes revisar.",
     "hero.directory": "Abrir el directorio",
-    "hero.ask": "Preguntar al navegador",
+    "hero.ask": "Preguntar a AfterCare",
     "hero.noWorker": "No hace falta un trabajador social",
     "hero.zip": "El ZIP se queda en tu navegador",
     "search.empty": "Sin resultados. Prueba líneas de crisis, el directorio, o marca el 211.",
     "crisis.banner":
-      "¿Crisis? 988 · Covenant House · Trevor · Crisis Text 741741 · 1-800-RUNAWAY · Trata · 211",
+      "¿Crisis? 988 · sitios 24/7 de Covenant House California · Trevor · Crisis Text 741741 · 1-800-RUNAWAY · Trata · 211",
     "crisis.strip":
-      "¿Peligro ahora? Llama o envía mensaje al 988. ¿Sin dónde dormir? Covenant House 1-800-388-3888. Jóvenes LGBTQ+: Trevor Project 1-866-488-7386. Crisis Text: escribe HOME al 741741. Si te fugaste: National Runaway Safeline 1-800-RUNAWAY. Trata: 1-888-373-7888. Ayuda local: 211. Si alguien está en peligro, llama al 911.",
+      "¿Peligro ahora? Llama o envía mensaje al 988. ¿Sin dónde dormir en California? Llama a un sitio 24/7 de Covenant House California: Los Ángeles 323-461-3131, Anaheim 562-379-4110, Oakland 510-379-1010, Hayward 510-295-4030, Santa Clara 408-703-9503. Jóvenes LGBTQ+: Trevor Project 1-866-488-7386. Crisis Text: escribe HOME al 741741. Si te fugaste: National Runaway Safeline 1-800-RUNAWAY. Trata: 1-888-373-7888. Ayuda local: 211. Si alguien está en peligro, llama al 911.",
     "quickExit": "Salida rápida",
     "dir.title": "Ayuda real. Cerca de ti.",
     "dir.deck":

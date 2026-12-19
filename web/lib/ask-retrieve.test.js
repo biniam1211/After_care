@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { buildCitedAskReply, retrieveAskHits } from "./ask-retrieve.js";
+import { RESOURCES } from "@/components/data";
+import {
+  buildCitedAskReply,
+  retrieveAskHits,
+  resolveCaliforniaCounty,
+} from "./ask-retrieve.js";
 
 describe("retrieveAskHits", () => {
   it("returns housing-related hits for kicked-out style questions", () => {
@@ -49,5 +54,30 @@ describe("buildCitedAskReply", () => {
       situation: "money",
     });
     expect(reply.followups).toEqual([]);
+  });
+
+  it("does not treat partial county text as a match", () => {
+    expect(resolveCaliforniaCounty("San")).toBeNull();
+    expect(resolveCaliforniaCounty("San Diego County")).toBe("San Diego");
+    const unique = retrieveAskHits("food stamps", { county: "Orange" });
+    retrieveAskHits("food stamps", { county: "San" });
+    expect(
+      unique.every((hit) => {
+        if (hit.kind !== "resource") return true;
+        const counties = RESOURCES[hit.id]?.counties || [];
+        return counties.includes("Statewide") || counties.includes("Orange");
+      })
+    ).toBe(true);
+    const reply = buildCitedAskReply("I'm hungry and need food stamps", { county: "San" });
+    expect(reply.answer).not.toMatch(/in San County/i);
+    expect(reply.followups.some((f) => f.field === "county")).toBe(true);
+  });
+
+  it("boosts listings whose ages overlap the selected band", () => {
+    expect(RESOURCES.covenant.ages).toBe("18-24");
+    const hits = retrieveAskHits("Covenant House shelter", { age: "18-20" });
+    expect(hits.some((h) => h.id === "covenant" || String(h.id).startsWith("covenant-"))).toBe(
+      true
+    );
   });
 });

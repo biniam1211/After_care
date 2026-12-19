@@ -4,6 +4,7 @@
  */
 import { RESOURCES } from "@/components/data";
 import { PROGRAMS } from "@/components/programs-data";
+import { CA_COUNTIES } from "@/lib/ca-counties";
 import { expandQuery } from "@/lib/search-catalog";
 
 /**
@@ -26,6 +27,64 @@ function scoreHay(hay, tokens) {
 }
 
 /**
+ * Normalize a free-text California county name.
+ * @param {string} raw
+ * @returns {string}
+ */
+function normalizeCountyName(raw) {
+  return String(raw || "")
+    .trim()
+    .toLowerCase()
+    .replace(/\s+county$/i, "")
+    .replace(/\s+/g, " ");
+}
+
+/**
+ * Resolve typed county text to exactly one official California county.
+ * Partial names such as "San" are rejected because they match many counties.
+ * @param {string} raw
+ * @returns {string | null}
+ */
+export function resolveCaliforniaCounty(raw) {
+  const needle = normalizeCountyName(raw);
+  if (!needle) return null;
+  const exact = CA_COUNTIES.find((c) => normalizeCountyName(c) === needle);
+  if (exact) return exact;
+  const prefixed = CA_COUNTIES.filter((c) => normalizeCountyName(c).startsWith(needle));
+  return prefixed.length === 1 ? prefixed[0] : null;
+}
+
+/**
+ * Parse an ages string or Ask band such as "14-26" or "18-20".
+ * @param {string} raw
+ * @returns {[number, number] | null}
+ */
+export function parseAgeBand(raw) {
+  const text = String(raw || "");
+  const range = text.match(/(\d{1,2})\s*[-–]\s*(\d{1,2})/);
+  if (range) {
+    const start = Number(range[1]);
+    const end = Number(range[2]);
+    if (start <= end) return [start, end];
+  }
+  const single = text.match(/\b(\d{1,2})\b/);
+  if (!single) return null;
+  const age = Number(single[1]);
+  return [age, age];
+}
+
+/**
+ * True when two age bands overlap.
+ * @param {[number, number] | null} a
+ * @param {[number, number] | null} b
+ * @returns {boolean}
+ */
+function ageBandsOverlap(a, b) {
+  if (!a || !b) return false;
+  return a[0] <= b[1] && b[0] <= a[1];
+}
+
+/**
  * Retrieve catalog + guide hits for a youth question.
  * @param {string} query
  * @param {{ limit?: number, preferVerified?: boolean, county?: string, situation?: string, age?: string }} [opts]
@@ -35,27 +94,28 @@ export function retrieveAskHits(query, opts = {}) {
   const limit = opts.limit ?? 5;
   const preferVerified = opts.preferVerified !== false;
   const tokens = expandQuery(query);
-  const countyNeedle = (opts.county || "").trim().toLowerCase();
+  const resolvedCounty = resolveCaliforniaCounty(opts.county || "");
+  const ageBand = parseAgeBand(opts.age || "");
   const situationNeedle = (opts.situation || "").trim().toLowerCase();
   /** @type {AskHit[]} */
   const hits = [];
 
   for (const [id, r] of Object.entries(RESOURCES)) {
-    if (countyNeedle) {
+    if (resolvedCounty) {
       const counties = (r.counties || (r.county ? [r.county] : ["Statewide"])).map((c) =>
-        String(c).toLowerCase()
+        String(c)
       );
       const ok =
-        counties.includes("statewide") ||
-        counties.some((c) => c.includes(countyNeedle) || countyNeedle.includes(c)) ||
-        String(r.county || "").toLowerCase().includes(countyNeedle);
+        counties.some((c) => c.toLowerCase() === "statewide") ||
+        counties.includes(resolvedCounty) ||
+        r.county === resolvedCounty;
       if (!ok) continue;
     }
     const hay = `${r.name} ${r.blurb} ${r.cat} ${(r.keywords || []).join(" ")}`;
     let score = scoreHay(hay, tokens);
     if (preferVerified && r.verified) score += 2;
     if (situationNeedle && hay.toLowerCase().includes(situationNeedle)) score += 3;
-    if (opts.age && String(r.ages || "").includes(String(opts.age).slice(0, 2))) score += 1;
+    if (ageBand && ageBandsOverlap(ageBand, parseAgeBand(r.ages || ""))) score += 1;
     // Require a real token hit before the verified bonus can surface noise.
     if (scoreHay(hay, tokens) <= 0) continue;
     if (score <= 0) continue;
@@ -154,8 +214,9 @@ export function buildCitedAskReply(query, ctx = {}) {
     verifiedDate: h.verifiedDate || null,
   }));
 
+  const resolvedCounty = resolveCaliforniaCounty(ctx.county || "");
   const ageBit = ctx.age ? ` For age ${ctx.age},` : "";
-  const countyBit = ctx.county ? ` in ${ctx.county} County,` : "";
+  const countyBit = resolvedCounty ? ` in ${resolvedCounty} County,` : "";
 
   return {
     answer: `Here’s what I can cite from our verified catalog${countyBit}${ageBit} based on what you asked. Confirm hours and eligibility yourself — we don’t invent numbers.`,
@@ -168,9 +229,9 @@ export function buildCitedAskReply(query, ctx = {}) {
     citations,
     followups: [
       ctx.age ? null : { field: "age", prompt: "How old are you?", options: AGE_OPTIONS },
-      ctx.county
+      resolvedCounty || !String(ctx.county || "").trim()
         ? null
-        : { field: "county", prompt: "Which county are you in?", options: null },
+        : { field: "county", prompt: "Which California county are you in?", options: null },
       ctx.situation
         ? null
         : { field: "situation", prompt: "What is this about?", options: SITUATION_OPTIONS },

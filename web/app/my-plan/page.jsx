@@ -23,6 +23,7 @@ import {
   loadPlan,
   mergePlans,
   planHasChoices,
+  plansShareChoices,
   savePlan,
   toggleQuest,
   toggleResource,
@@ -46,10 +47,13 @@ function MyPlanInner() {
     if (token) {
       const shared = decodeShare(token);
       if (shared) {
-        if (planHasChoices(loaded)) {
+        if (planHasChoices(loaded) && !plansShareChoices(loaded, shared)) {
           setPlan(loaded);
           setPendingShare(shared);
           setShareNote("This device already has a plan. Choose keep, merge, or replace.");
+        } else if (plansShareChoices(loaded, shared)) {
+          setPlan(loaded);
+          setShareNote("This shared plan is already on this device (no name was included).");
         } else {
           setPlan(savePlan(shared));
           setShareNote("Loaded a shared plan on this device (no name was included).");

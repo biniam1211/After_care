@@ -24,7 +24,7 @@ export const metadata = {
 const CRISIS = [
   { name: "988 Suicide & Crisis Lifeline", detail: "Call or text 988 · 24/7", href: "tel:988" },
   { name: "211", detail: "Local community resources", href: "tel:211" },
-  { name: "Covenant House", detail: "1-800-388-3888 · shelter for youth", href: "tel:18003883888" },
+  { name: "Covenant House California", detail: "24/7 site numbers on the official get-help page", href: "https://covenanthousecalifornia.org/get-help" },
   { name: "The Trevor Project", detail: "1-866-488-7386 · LGBTQ+ youth", href: "tel:18664887386" },
   { name: "Emergency", detail: "Call 911 if someone is being hurt", href: "tel:911" },
 ];
@@ -57,7 +57,14 @@ export default function ResourcesHubPage() {
           </p>
           <div className="mk-grid-2">
             {CRISIS.map((c) => (
-              <a key={c.name} href={c.href} className="mk-tile">
+              <a
+                key={c.name}
+                href={c.href}
+                className="mk-tile"
+                {...(c.href.startsWith("http")
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+              >
                 <h3>{c.name}</h3>
                 <p>{c.detail}</p>
                 <span className="mk-tile-link">Call / open →</span>

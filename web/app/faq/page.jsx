@@ -92,7 +92,7 @@ const FAQS = [
   },
   {
     q: "What if I am in danger right now?",
-    a: "We are not a crisis line. Call or text 988. Nowhere to sleep: Covenant House 1-800-388-3888. LGBTQ+ youth: Trevor Project 1-866-488-7386. Dial 211 for local resources. If someone is being hurt, call 911.",
+    a: "We are not a crisis line. Call or text 988. Nowhere to sleep in California: call a Covenant House California 24/7 site (Los Angeles 323-461-3131, Anaheim 562-379-4110, Oakland 510-379-1010, Hayward 510-295-4030, Santa Clara 408-703-9503). LGBTQ+ youth: Trevor Project 1-866-488-7386. Dial 211 for local resources. If someone is being hurt, call 911.",
     link: null,
   },
 ];

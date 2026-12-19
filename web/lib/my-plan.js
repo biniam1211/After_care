@@ -164,6 +164,24 @@ export function planHasChoices(plan) {
 }
 
 /**
+ * True when two plans hold the same non-PII choices. Ignores updatedAt.
+ * @param {unknown} a
+ * @param {unknown} b
+ * @returns {boolean}
+ */
+export function plansShareChoices(a, b) {
+  const left = normalizePlan(a);
+  const right = normalizePlan(b);
+  return (
+    left.age === right.age &&
+    left.county === right.county &&
+    left.resources.join("\0") === right.resources.join("\0") &&
+    left.quests.join("\0") === right.quests.join("\0") &&
+    left.checklist.join("\0") === right.checklist.join("\0")
+  );
+}
+
+/**
  * Union two plans. Incoming age/county win only when set.
  * @param {MyPlan} local
  * @param {MyPlan} incoming

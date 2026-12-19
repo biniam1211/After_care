@@ -23,7 +23,7 @@ const PATH = [
   {
     n: "00",
     title: "If you are in danger or need a bed tonight",
-    body: "Stop here first. Call or text 988. Shelter: Covenant House 1-800-388-3888. Local help: 211. LGBTQ+ youth: Trevor Project 1-866-488-7386. Or open the app Panic Button.",
+    body: "Stop here first. Call or text 988. Shelter: a Covenant House California 24/7 site, or dial 211. LGBTQ+ youth: Trevor Project 1-866-488-7386. Or open the app Panic Button.",
     href: "/resources#crisis",
     cta: "Crisis resources",
     urgent: true,
